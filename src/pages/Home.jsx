@@ -44,7 +44,7 @@ export default function Home() {
             color: 'var(--text-primary)'
           }}>
             Hi, I'm sumeitideas.<br/>
-            I build <span className="text-gradient">powerful</span><br/>
+            I build <span className="text-gradient">impactful</span><br/>
             applications.
           </h1>
           
@@ -95,12 +95,12 @@ export default function Home() {
               {/* Background Glow */}
               <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '60%', height: '140%', background: 'radial-gradient(circle, rgba(140, 123, 255, 0.1) 0%, transparent 70%)', zIndex: 0 }} />
 
-              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 400px' }}>
+              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
                   <img src="/Boomerang_Logo.png" alt="Boomerang Logo" style={{ height: '48px', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))' }} />
                   <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: '2.5rem', color: '#ffffff', fontWeight: 700, margin: 0 }}>Boomerang</h3>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: '1.6', marginBottom: '32px' }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: '1.6', marginBottom: '32px', maxWidth: '800px' }}>
                   A lightning-fast, zero-config file sharing application that seamlessly bridges devices using Bluetooth Low Energy and Wi-Fi. No arbitrary limits, no ads, just speed.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
@@ -112,13 +112,9 @@ export default function Home() {
                   </span>
                 </div>
               </div>
-
-              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
-                <img src="/splash_screen_boomerang.png" alt="Boomerang Splash" style={{ width: '100%', maxWidth: '350px', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.6))' }} />
-              </div>
               
-              <div style={{ position: 'absolute', top: '32px', right: '32px', background: 'rgba(140, 123, 255, 0.15)', color: '#8C7BFF', padding: '6px 16px', borderRadius: '100px', fontSize: '0.85rem', fontWeight: 600 }}>
-                Status: Alpha
+              <div style={{ position: 'absolute', top: '32px', right: '32px', background: 'rgba(255, 193, 7, 0.15)', color: '#FFC107', padding: '6px 16px', borderRadius: '100px', fontSize: '0.85rem', fontWeight: 600 }}>
+                Alpha
               </div>
             </motion.div>
           </Link>

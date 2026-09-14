@@ -18,15 +18,22 @@ export default function About() {
         </div>
         
         <h1 style={{ fontFamily: "'Geist Pixel Variable', sans-serif", fontSize: '3.5rem', marginBottom: '24px', letterSpacing: '-0.01em', lineHeight: 1.1, fontWeight: 'normal' }}>
-          I build powerful, beautiful applications.
+          I build software<br/>
+          that keeps old hardware alive.
         </h1>
         
         <div className="glass-panel" style={{ padding: '32px', marginBottom: '32px' }}>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '16px' }}>
-            Hi, I'm sumeitideas. I specialize in crafting digital experiences that seamlessly blend high-performance engineering with premium, cutting-edge aesthetics like Neumorphism and Glassmorphism.
+            I'm sumeitideas. I make apps that don't care how old your device is, what OS it runs, or who manufactured it. If two things can talk to each other, I'll make them talk to each other.
           </p>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.7 }}>
-            My goal is to create applications that don't just work well, but feel incredible to use. I believe that fluid animations, carefully curated color palettes, and frictionless user flows are just as important as the underlying code.
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '16px' }}>
+            My current project is Boomerang — a cross-platform file transfer app that works between a 2009 iMac, a 2023 Windows laptop, and an Android phone. I built it because every existing tool treated the iMac like it was garbage. It isn't.
+          </p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '16px' }}>
+            Two things taught me this. The iMac — still running, still doing useful work, long past when the industry said it should be replaced. And an 8 GB USB drive that spent years plugged into a car stereo, surviving heat, dust, and constant use, still holding its data. Neither is new. Neither is fast. Both still work. That's the point.
+          </p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.7, fontStyle: 'italic' }}>
+            Old is gold.
           </p>
         </div>
 
@@ -37,7 +44,7 @@ export default function About() {
             </div>
             <h3 style={{ fontSize: '1.2rem', marginBottom: '8px' }}>The Tech Stack</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              I leverage modern web technologies like React, Vite, and Framer Motion for fluid UIs, backed by robust systems languages like C++ and Rust for maximum performance.
+              Rust for speed and memory safety. Tauri for a lightweight native shell. React and Vite for interfaces that feel considered. Modern tools, built to run on old machines.
             </p>
           </div>
           
@@ -47,7 +54,7 @@ export default function About() {
             </div>
             <h3 style={{ fontSize: '1.2rem', marginBottom: '8px' }}>Design Philosophy</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Every pixel matters. I focus on micro-interactions, responsive physics, and state-of-the-art UI paradigms to ensure my apps stand out in a crowded market.
+              Software should be obvious without being boring. I care about spacing, typography, and animation that serves a purpose — not decoration for its own sake. Polish is how you show you respect the person using the thing.
             </p>
           </div>
         </div>
