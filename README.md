@@ -1,16 +1,26 @@
-# React + Vite
+# sumeitideas.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio site and app landing pages for sumeitideas.
 
-Currently, two official plugins are available:
+## What's in here
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repo contains the source for the personal portfolio site, which hosts:
 
-## React Compiler
+- **Portfolio hub** (`/`) — landing page listing all apps
+- **About** (`/about`) — bio and design philosophy
+- **Boomerang** (`/apps/boomerang`) — landing page for the Boomerang file transfer app
+- **The Records Project** (`/apps/the-records-project`) — private project, gated behind auth
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+- React 19 + Vite
+- react-router-dom for routing
+- framer-motion for animations
+- lucide-react for icons
+- Deployed on Cloudflare Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Running locally
+
+```bash
+npm install
+npm run dev
