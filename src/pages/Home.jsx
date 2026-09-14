@@ -55,7 +55,7 @@ export default function Home() {
             marginBottom: '48px',
             lineHeight: 1.6
           }}>
-            Specializing in high-performance engineering paired with cutting-edge, premium aesthetics. Explore my latest work below.
+            Building software that doesn't care if your hardware is ancient or futuristic.
           </p>
         </motion.div>
       </section>
@@ -105,7 +105,7 @@ export default function Home() {
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8C7BFF', fontSize: '0.9rem', fontWeight: 600, background: 'rgba(140, 123, 255, 0.1)', padding: '8px 16px', borderRadius: '100px' }}>
-                    <Zap size={16} /> Gigabit Speeds
+                    <Zap size={16} /> No Speed Caps
                   </span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00C9A7', fontSize: '0.9rem', fontWeight: 600, background: 'rgba(0, 201, 167, 0.1)', padding: '8px 16px', borderRadius: '100px' }}>
                     <ShieldCheck size={16} /> E2E Encrypted

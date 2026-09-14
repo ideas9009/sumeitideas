@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ShieldCheck, Wifi, Link2, UploadCloud, Share2, Rocket, MonitorSmartphone, Mail, CheckCircle, Ban, Network, Terminal, X } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import './BoomerangHome.css';
 import useRouteMeta from '../../hooks/useRouteMeta';
 
 // Premium Dark Neumorphism Tokens
