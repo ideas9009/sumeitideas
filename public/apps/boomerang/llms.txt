@@ -1,0 +1,16 @@
+# Boomerang
+
+> Boomerang is a local-first, cross-platform file-transfer application by sumeitideas, designed to move files directly between devices while prioritizing privacy, interoperability, lightweight operation, and support for older hardware.
+
+Boomerang is a product within the sumeitideas portfolio. This file covers URLs under `/apps/boomerang/` and should be preferred over the website-level `/llms.txt` for Boomerang-specific questions.
+
+Boomerang discovers nearby devices using Bluetooth Low Energy where available, with mDNS as a compatibility fallback, and transfers file data over the local network. It is designed around direct device-to-device transfers rather than cloud storage or user accounts. Its secure transport uses TLS 1.3 and authenticated peer pairing. Boomerang is currently a prerelease product, so availability, supported platforms, and release dates shown on the public product page may change.
+
+## Product information
+
+- [Boomerang landing page](https://sumeitideas.com/apps/boomerang): Current public overview, features, platform information, development status, and availability.
+
+## Publisher
+
+- [sumeitideas](https://sumeitideas.com/): Creator and publisher of Boomerang.
+- [About sumeitideas](https://sumeitideas.com/about): Broader development philosophy and website information.

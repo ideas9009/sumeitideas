@@ -15,6 +15,18 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    const llmsPath = pathname === '/apps/boomerang' || pathname.startsWith('/apps/boomerang/')
+      ? '/apps/boomerang/llms.txt'
+      : '/llms.txt';
+    let llmsLink = document.querySelector('link[data-route-meta="llms"]');
+    if (!llmsLink) {
+      llmsLink = document.createElement('link');
+      llmsLink.rel = 'describedby';
+      llmsLink.dataset.routeMeta = 'llms';
+      document.head.appendChild(llmsLink);
+    }
+    llmsLink.href = llmsPath;
   }, [pathname]);
 
   return null;
@@ -36,7 +48,6 @@ function App() {
           } />
         </Route>
         
-        {/* Standalone Full-Screen Routes */}
         {/* Standalone Full-Screen Routes */}
         <Route path="/apps/boomerang" element={<BoomerangHome />} />
         <Route path="/apps/the-records-project" element={<TheRecordsProject />} />
