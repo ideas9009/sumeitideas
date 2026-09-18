@@ -1,0 +1,26 @@
+.bmg-comparison { max-width: 1000px; margin: 0 auto; padding: 32px 24px 72px; color: #e0e0e0; line-height: 1.7; }
+.bmg-comparison-eyebrow { color: #b4a9ff; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+.bmg-comparison h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.3; margin: 16px 0; }
+.bmg-comparison-intro, .bmg-comparison-date { color: #b7b9bd; }
+.bmg-comparison-status { margin: 28px 0; padding: 22px; border-left: 3px solid #8c7bff; border-radius: 12px; background: #24282d; }
+.bmg-comparison-status strong { color: #c6beff; }
+.bmg-comparison details { margin: 20px 0; background: #292d32; border-radius: 18px; box-shadow: 6px 6px 12px #1c1e22, -6px -6px 12px #363c42; }
+.bmg-comparison summary { padding: 22px 24px; min-height: 48px; cursor: pointer; font-size: 1.05rem; font-weight: 600; }
+.bmg-comparison summary::marker { color: #b4a9ff; }
+.bmg-comparison summary:focus-visible, .bmg-comparison a:focus-visible { outline: 2px solid #c6beff; outline-offset: 4px; border-radius: 8px; }
+.bmg-comparison-body { padding: 0 24px 20px; overflow-wrap: anywhere; }
+.bmg-comparison-body p + p { margin-top: 16px; }
+.bmg-comparison { scroll-margin-top: 112px; }
+.bmg-comparison h2 { scroll-margin-top: 112px; }
+.bmg-comparison a { color: #c6beff; text-decoration: underline; text-underline-offset: 3px; }
+.bmg-comparison-sources, .bmg-comparison-date { font-size: .85rem; }
+@media (max-width: 600px) {
+  .bmg-product-nav { height: auto !important; padding: 12px 20px !important; flex-wrap: wrap; gap: 10px; }
+  .bmg-product-nav > div:nth-child(2) { position: static !important; transform: none !important; order: -1; width: 100%; justify-content: center; }
+  .bmg-product-nav > a { font-size: .8rem; }
+  .bmg-product-nav > div:last-child > div { display: none !important; }
+  .bmg-product-page h1 { font-size: clamp(2rem, 9vw, 4rem) !important; }
+  .bmg-comparison { padding-inline: 20px; }
+  .bmg-comparison summary { padding: 18px 16px; }
+  .bmg-comparison-body { padding-inline: 16px; }
+}

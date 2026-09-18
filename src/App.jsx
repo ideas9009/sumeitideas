@@ -27,6 +27,26 @@ function ScrollToTop() {
       document.head.appendChild(llmsLink);
     }
     llmsLink.href = llmsPath;
+    // Keep prerendered product metadata from leaking into other client routes.
+    const isBoomerang = llmsPath === '/apps/boomerang/llms.txt';
+    const title = isBoomerang ? 'Boomerang — Local-first file sharing' : 'sumeitideas';
+    const description = isBoomerang
+      ? 'Explore Boomerang, a prerelease local-first file-sharing app with trusted-device pairing. Compare AirDrop, Quick Share and LocalSend, with current limitations.'
+      : 'Portfolio of sumeitideas. Cross-platform tools that keep old hardware useful.';
+    for (const [attribute, key, value] of [
+      ['name', 'description', description],
+      ['property', 'og:title', title],
+      ['property', 'og:description', description],
+      ['property', 'og:url', isBoomerang ? 'https://sumeitideas.com/apps/boomerang/' : 'https://sumeitideas.com' + pathname],
+      ['property', 'og:image', 'https://sumeitideas.com/' + (isBoomerang ? 'Boomerang_Logo.png' : 'sumeitideas-logo.png')],
+    ]) {
+      let meta = document.head.querySelector('meta[' + attribute + '="' + key + '"]');
+      if (!meta) { meta = document.createElement('meta'); meta.setAttribute(attribute, key); document.head.appendChild(meta); }
+      meta.content = value;
+    }
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+    canonical.href = isBoomerang ? 'https://sumeitideas.com/apps/boomerang/' : 'https://sumeitideas.com' + pathname;
   }, [pathname]);
 
   return null;

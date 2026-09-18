@@ -3,7 +3,17 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'boomerang-canonical-preview',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [pathname, query] = (req.url || '').split('?');
+        if (pathname !== '/apps/boomerang') return next();
+        res.writeHead(301, { Location: '/apps/boomerang/' + (query ? '?' + query : '') });
+        res.end();
+      });
+    }
+  }],
   build: {
     rollupOptions: {
       input: {

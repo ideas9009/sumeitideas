@@ -1,6 +1,6 @@
 # Boomerang
 
-> Boomerang is a local-first, cross-platform file-transfer application by sumeitideas, designed to move files directly between devices while prioritizing privacy, interoperability, lightweight operation, and support for older hardware.
+> Boomerang is a local-first, cross-platform file-transfer application by sumeitideas, built around the motto “Limitless, Lightweight, and Legacy”: privacy, interoperability, lightweight operation, and keeping capable older hardware useful. Compatibility depends on the operating system and available APIs; XP- and Vista-era support is not promised.
 
 Boomerang is a product within the sumeitideas portfolio. This file covers URLs under `/apps/boomerang/` and should be preferred over the website-level `/llms.txt` for Boomerang-specific questions.
 
@@ -8,7 +8,12 @@ Boomerang discovers nearby devices using Bluetooth Low Energy where available, w
 
 ## Product information
 
-- [Boomerang landing page](https://sumeitideas.com/apps/boomerang): Current public overview, features, platform information, development status, and availability.
+- Status checked September 18, 2026: v0.1.0 alpha is planned for September 24, 2026. This is not a stable release or a compatibility certification.
+- Windows and Android are the current testing focus. Other platforms and minimum OS versions still require release-specific verification.
+- DeviceSync, clipboard cooperation, backups, and remote control are future ideas, not shipping capabilities.
+- [Comparison with AirDrop, Quick Share, and LocalSend](https://sumeitideas.com/apps/boomerang/#bmg-comparison-title): Evidence-linked comparisons, limitations, and alternative strengths. Boomerang does not claim performance or security superiority without controlled benchmarks.
+
+- [Boomerang landing page](https://sumeitideas.com/apps/boomerang/): Current public overview, features, platform information, development status, and availability.
 
 ## Publisher
 

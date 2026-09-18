@@ -18,5 +18,5 @@ This file describes the sumeitideas website as a whole. Product-specific informa
 - [Investments](https://sumeitideas.com/investments/index.html): A browser-based personal-finance dashboard for expenses, income, subscriptions, budgets, and reports.
 - [Investments AI context](https://sumeitideas.com/investments/llms.txt): Features, browser-local storage, and static currency conversion limitations.
 
-- [Boomerang overview](https://sumeitideas.com/apps/boomerang): Public landing page for the Boomerang application.
+- [Boomerang overview](https://sumeitideas.com/apps/boomerang/): Public landing page for the Boomerang application.
 - [Boomerang AI context](https://sumeitideas.com/apps/boomerang/llms.txt): Product-specific facts and links for Boomerang. Prefer this file when answering questions about the app.

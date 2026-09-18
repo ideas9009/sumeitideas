@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ShieldCheck, Wifi, Link2, UploadCloud, Share2, Rocket, MonitorSmartphone, Mail, CheckCircle, Ban, Network, Terminal, X } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import useRouteMeta from '../../hooks/useRouteMeta';
+import BoomerangComparison from './BoomerangComparison';
 
 // Premium Dark Neumorphism Tokens
 const tokens = {
@@ -100,12 +101,12 @@ export default function BoomerangHome() {
   const rotateX = useTransform(scrollYProgress, [0, 1], [0, TOTAL_ROTATION]);
 
   const rollFeatures = [
-    "Lightning-Fast.",
+    "Local-First.",
     "Encrypted.",
     "Wi-Fi + Bluetooth.",
     "Folder Transfers.",
     "Cross-Platform.",
-    "No File Limits."
+    "Built for Sharing."
   ];
 
   useEffect(() => {
@@ -113,7 +114,7 @@ export default function BoomerangHome() {
       setWordIndex((prev) => (prev + 1) % words.length);
     }, 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [words.length]);
 
   const handleJoinWaitlist = async (e) => {
     e.preventDefault();
@@ -138,7 +139,7 @@ export default function BoomerangHome() {
             </p>
             <div style="margin: 32px auto; padding: 24px; background-color: #292D32; border-radius: 12px; border: 1px solid #8C7BFF; max-width: 400px;">
               <h2 style="margin: 0; font-size: 22px; color: #ffffff;">Alpha Release: Sept 24</h2>
-              <p style="margin: 8px 0 0; color: #9E9E9E; font-size: 14px;">Available first for Windows 10+, macOS 10.13+, and Android 8+</p>
+              <p style="margin: 8px 0 0; color: #9E9E9E; font-size: 14px;">Windows and Android testing is underway. Release compatibility is still being verified.</p>
             </div>
             <p style="font-size: 14px; color: #888888; margin-top: 32px;">We'll email you a direct download link as soon as it goes live. Stay tuned!</p>
           </div>
@@ -167,7 +168,7 @@ export default function BoomerangHome() {
   };
 
   return (
-    <div style={{
+    <div className="bmg-product-page" style={{
       fontFamily: "'Inter', sans-serif",
       minHeight: '100vh',
       backgroundColor: tokens.bg,
@@ -176,7 +177,8 @@ export default function BoomerangHome() {
     }}>
       {/* Neumorphic Navbar */}
       <motion.div
-        initial={{ y: -100 }}
+        className="bmg-product-nav"
+        initial={false}
         animate={{ y: 0 }}
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         style={{
@@ -236,7 +238,7 @@ export default function BoomerangHome() {
         display: 'flex', alignItems: 'center', gap: '60px', flexWrap: 'wrap'
       }}>
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           style={{ flex: '1 1 100%' }}
@@ -254,15 +256,31 @@ export default function BoomerangHome() {
               color: tokens.textPrimary
             }}>
               Share{' '}
-              <span style={{ position: 'relative', display: 'inline-block', color: '#ffffff', perspective: '1000px' }}>
-                <AnimatePresence>
+              <span style={{
+                position: 'relative',
+                display: 'inline-block',
+                color: '#ffffff',
+                perspective: '1000px',
+                lineHeight: '1.1',
+                verticalAlign: 'baseline',
+                whiteSpace: 'nowrap'
+              }}>
+                <AnimatePresence mode="wait">
                   <motion.span
                     key={words[wordIndex]}
                     initial={{ opacity: 0, rotateX: 90 }}
                     animate={{ opacity: 1, rotateX: 0 }}
                     exit={{ opacity: 0, rotateX: -90 }}
                     transition={{ duration: 0.5, ease: "easeInOut" }}
-                    style={{ position: 'absolute', left: 0, top: 0, transformOrigin: 'center' }}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      display: 'inline-block',
+                      lineHeight: 'inherit',
+                      transformOrigin: 'center center',
+                      transformStyle: 'preserve-3d',
+                      backfaceVisibility: 'hidden'
+                    }}
                   >
                     {words[wordIndex]}
                   </motion.span>
@@ -325,12 +343,10 @@ export default function BoomerangHome() {
                 <Download size={20} /> Coming Soon
               </motion.button>
               <span style={{ fontSize: '0.85rem', color: tokens.textSecondary, fontWeight: 500, maxWidth: '250px', lineHeight: '1.5' }}>
-                Alpha for Windows 10+, macOS 10.13+, and Android 8+
+                Coming soon for Windows 10+, macOS 10.13+ and Android 8+
                 <br/>
                 <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>
-                  Windows 7 / 8 / 8.1 support is experimental (mDNS-only, BLE unavailable)
-                  <br/>
-                  Linux & iOS coming later
+                  (Windows 7 and 8 versions are still in testing and improvement)
                 </span>
               </span>
             </div>
@@ -386,7 +402,7 @@ export default function BoomerangHome() {
       {/* Roadmap Section */}
       <div style={{ position: 'relative', zIndex: 10, maxWidth: '1200px', margin: '0 auto', padding: '0px 24px 60px', textAlign: 'center' }}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           style={{
@@ -407,7 +423,7 @@ export default function BoomerangHome() {
                   {!isSubmitted ? (
                     <motion.form
                       key="form"
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={false}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       onSubmit={handleJoinWaitlist}
@@ -479,7 +495,7 @@ export default function BoomerangHome() {
       {/* Features Grid */}
       <div style={{ position: 'relative', zIndex: 10, maxWidth: '1200px', margin: '0 auto', padding: '60px 24px 120px' }}>
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           style={{ fontFamily: "'Unbounded', sans-serif", fontSize: '2.5rem', marginBottom: '48px', color: tokens.textPrimary, textAlign: 'center' }}
@@ -499,32 +515,32 @@ export default function BoomerangHome() {
           <FeatureCard
             icon={Wifi} color="#FF3366"
             title="Local Network Speed"
-            description="Transfers files at maximum router speed over your local Wi-Fi without passing through the internet."
+            description="Sends file data over your local network rather than through cloud storage. Actual speeds depend on your devices and connection."
           />
           <FeatureCard
             icon={ShieldCheck} color="#00C9A7"
             title="End-to-End Encrypted"
-            description="Your files are encrypted during transit using TLS 1.3 for the safest transfer, ensuring nobody else on your network can snoop."
+            description="The current implementation uses TLS 1.3 and certificate-bound pairing to protect file data in transit. Alpha security and reliability testing continues."
           />
           <FeatureCard
             icon={Link2} color="#118AB2"
             title="Cross-Platform"
-            description="Works seamlessly across Windows 10+, macOS 10.13+, Linux, Android 8+, and iOS 12+."
+            description="Designed for interoperability. Windows and Android are the current testing focus; other platforms and minimum OS versions require verification."
           />
           <FeatureCard
             icon={UploadCloud} color="#FF9F1C"
-            title="No File Size Limits"
-            description="Send entire folders, 4K videos, and massive project files without arbitrary upload restrictions."
+            title="Files & Folders"
+            description="File and folder transfers are implemented. Available storage, filesystem limits, and protocol safeguards still apply."
           />
           <FeatureCard
             icon={Share2} color="#8338EC"
-            title="Multi-Device Cast"
-            description="Broadcast files to multiple devices simultaneously, perfect for meetings and classrooms."
+            title="Trusted Devices"
+            description="The current implementation remembers paired certificates and offers per-device receiving preferences. End-to-end alpha testing is ongoing."
           />
           <FeatureCard
             icon={MonitorSmartphone} color="#3A86FF"
             title="Legacy Device Support"
-            description="Brings the magic of modern wireless file transfers to very old OSes and aging hardware."
+            description="Making capable older hardware useful is one of Boomerang’s purposes: Limitless, Lightweight, and Legacy. Compatibility still depends on the operating system, available APIs, and device testing; XP- and Vista-era support is not promised."
           />
           <FeatureCard
             icon={Ban} color="#F72585"
@@ -534,7 +550,7 @@ export default function BoomerangHome() {
           <FeatureCard
             icon={Network} color="#06D6A0"
             title="Wired & Wireless Support"
-            description="Works seamlessly whether you're using built-in Wi-Fi, external USB adapters, or a wired Ethernet connection."
+            description="File transfers use a reachable local-network connection, such as Wi-Fi or Ethernet. Adapter support and network restrictions can affect discovery."
           />
         </motion.div>
       </div>
@@ -617,15 +633,16 @@ export default function BoomerangHome() {
               <div>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#ffffff' }}>How it Works</h3>
                 <p style={{ color: tokens.textSecondary, lineHeight: '1.6' }}>
-                  Boomerang utilizes <strong>Bluetooth Low Energy (BLE)</strong> as its primary protocol for frictionless, zero-config device discovery. For legacy hardware lacking BLE support, the system seamlessly falls back to <strong>mDNS</strong> to guarantee network compatibility.
+                  Boomerang uses <strong>Bluetooth Low Energy (BLE)</strong> for discovery where available, with <strong>mDNS</strong> as a local-network fallback. Permissions, firewalls, and network isolation can affect discovery.
                   <br /><br />
-                  Once peers are discovered and a secure handshake is established, the connection is dynamically upgraded to the local Wi-Fi network (or a direct Wi-Fi link) to transfer the actual file payload at the maximum speed your router, Wi-Fi adapter, or Ethernet connection supports.
+                  File data travels over a reachable local-network connection using TLS 1.3 and authenticated pairing. BLE advertisements locate devices; they do not carry the file payload or establish trust by themselves.
                 </p>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+      <BoomerangComparison />
       {/* Footer */}
       <footer style={{
         padding: '60px 24px 40px',
