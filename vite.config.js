@@ -4,6 +4,14 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: {
+        portfolio: 'index.html',
+        investments: 'investments/2.1/index.html'
+      }
+    }
+  },
   server: {
     proxy: {
       '/api/earthmc': {

@@ -39,6 +39,47 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Portfolio surfaces: scoped so standalone product pages retain their tokens. */
+.portfolio-shell {
+  --portfolio-text: #ffffff;
+  --portfolio-muted: #8b909a;
+  --portfolio-accent: #8c7bff;
+  --portfolio-glass: rgba(10, 10, 12, 0.6);
+  color: var(--portfolio-text);
+}
+
+.portfolio-shell .bento-glass-panel {
+  background: var(--portfolio-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .portfolio-shell .bento-glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  }
+}
+.portfolio-shell .bento-glass-panel:focus-within {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+.portfolio-shell :where(a, button):focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell *, .portfolio-shell *::before, .portfolio-shell *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Background Effects */
 .bg-glow {
   position: fixed;

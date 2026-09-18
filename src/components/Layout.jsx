@@ -1,98 +1,69 @@
 import { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Outlet, Link, NavLink, useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 
-export default function Layout() {
-  const location = useLocation();
-  const [isHovered, setIsHovered] = useState(false);
-
+function PortfolioNav() {
+  const reduceMotion = useReducedMotion();
+  const [expanded, setExpanded] = useState(false);
+  const transition = reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 28, mass: 0.8 };
   return (
-    <div className="page-wrapper">
-      <div className="bg-glow"></div>
-      
-      <div className="navbar-wrapper" style={{ pointerEvents: 'none' }}>
-        <motion.nav 
-          style={{ 
-            pointerEvents: 'auto', 
-            overflow: 'hidden',
-            background: 'rgba(0, 0, 0, 0.4)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-            display: 'flex',
-            flexDirection: 'column'
-          }}
-          onHoverStart={() => setIsHovered(true)}
-          onHoverEnd={() => setIsHovered(false)}
-          initial={false}
-          animate={{
-            width: isHovered ? 340 : 160,
-            height: isHovered ? 260 : 56,
-            borderRadius: isHovered ? 24 : 28
-          }}
-          transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {/* Always visible header */}
-          <div style={{ display: 'flex', alignItems: 'center', height: '56px', minHeight: '56px', padding: '0 24px', width: '100%', justifyContent: 'center' }}>
-            <Link to="/" className="logo" style={{ margin: 0 }}>
-              <span style={{ fontFamily: "'Inter Tight', sans-serif", fontWeight: 700, fontSize: '1.2rem', letterSpacing: '-0.02em' }}>sumeitideas</span>
+    <div className="portfolio-nav-position">
+      <motion.nav className="portfolio-pill bento-glass-panel" aria-label="Main navigation"
+        initial={false} animate={{ width: expanded ? 340 : 204, borderRadius: expanded ? 24 : 28 }} transition={transition}
+        onHoverStart={() => setExpanded(true)}
+        onPointerLeave={event => {
+          if (!event.currentTarget.contains(document.activeElement)) setExpanded(false);
+        }}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+        }}
+        onKeyDown={event => {
+          if (event.key === 'Escape') {
+            event.currentTarget.querySelector('button')?.focus();
+            setExpanded(false);
+          }
+        }}>
+        <div className="portfolio-nav-row">
+          <Link to="/" className="portfolio-brand">sumeitideas</Link>
+          <button type="button" className="portfolio-menu-toggle"
+            aria-label={expanded ? 'Collapse featured project' : 'Show featured project'}
+            aria-expanded={expanded} aria-controls="portfolio-nav-extra"
+            onClick={() => setExpanded(value => !value)}>
+            <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={transition}>
+              <ChevronDown size={18} aria-hidden="true" />
+            </motion.span>
+          </button>
+        </div>
+        <motion.div id="portfolio-nav-extra" inert={!expanded} aria-hidden={!expanded}
+          initial={false} animate={{ height: expanded ? 'auto' : 0, opacity: expanded ? 1 : 0 }}
+          transition={transition} style={{ overflow: 'hidden' }}>
+          <div className="portfolio-nav-extra">
+            <div className="portfolio-expanded-links">
+              <NavLink to="/" end className="portfolio-nav-link">Home</NavLink>
+              <NavLink to="/about" className="portfolio-nav-link">About</NavLink>
+            </div>
+            <p className="portfolio-feature-label">Featured App</p>
+            <Link to="/apps/boomerang" className="portfolio-feature-link">
+              <img src="/Boomerang_Logo.png" alt="" />
+              <span><strong>Boomerang</strong><small>Explore the project</small></span>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          
-          {/* Expanded Content */}
-          <AnimatePresence>
-            {isHovered && (
-              <motion.div 
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                transition={{ delay: 0.05 }}
-                style={{ padding: '0 24px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}
-              >
-                <div style={{ display: 'flex', gap: '24px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', justifyContent: 'center' }}>
-                  <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
-                  <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About</Link>
-                </div>
-                <div>
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginLeft: '4px' }}>Featured App</span>
-                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                    <Link to="/apps/boomerang" style={{ 
-                      display: 'flex', alignItems: 'center', gap: '16px', marginTop: '12px', textDecoration: 'none', color: 'var(--text-primary)',
-                      background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '16px', padding: '16px',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-                    }}>
-                      <img src="/Boomerang_Logo.png" alt="Boomerang" style={{ height: '40px', width: '40px', objectFit: 'contain', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))', flexShrink: 0 }} />
-                      <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 600, fontSize: '1.05rem', marginBottom: '2px' }}>Boomerang</span>
-                        <span style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.3 }}>Lightning fast zero-config transfers.</span>
-                      </div>
-                    </Link>
-                  </motion.div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.nav>
-      </div>
-
-      <main className="main-content">
-        <motion.div
-          key={location.pathname}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3 }}
-        >
-          <Outlet />
         </motion.div>
-      </main>
+      </motion.nav>
+    </div>
+  );
+}
 
-      <footer className="footer">
-        <div className="container flex-between">
-          <div></div>
-        </div>
-      </footer>
+export default function Layout() {
+  const { pathname } = useLocation();
+  return (
+    <div className="portfolio-shell">
+      <div className="portfolio-backdrop" aria-hidden="true" />
+      <PortfolioNav key={pathname} />
+      <main className="portfolio-main"><Outlet /></main>
+      <footer className="portfolio-footer">sumeitideas · Built with curiosity.</footer>
     </div>
   );
 }

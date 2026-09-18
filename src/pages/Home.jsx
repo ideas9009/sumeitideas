@@ -1,189 +1,97 @@
-import React, { useState, useEffect } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, Sparkles, Zap, ShieldCheck } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Wallet, Sparkles, UserRound, Waypoints } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import useRouteMeta from '../hooks/useRouteMeta';
+
+// Skip repeat entrances during client-side navigation.
+let featuredWorkSeen = false;
 
 export default function Home() {
   useRouteMeta('sumeitideas', 'sumeitideas');
-  const [showScroll, setShowScroll] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setShowScroll(false);
-      } else {
-        setShowScroll(true);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToWork = () => {
-    const workSection = document.getElementById('work');
-    if (workSection) {
-      workSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const reduceMotion = useReducedMotion();
+  const investmentsDialog = useRef(null);
+  const skipEntrance = reduceMotion || featuredWorkSeen;
+  const itemVariants = {
+    hidden: { opacity: 0, scale: 0.8, y: 20, filter: 'blur(10px)' },
+    visible: {
+      opacity: 1, scale: 1, y: 0, filter: 'blur(0px)',
+      transition: reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 24, mass: 0.8 },
+    },
   };
+  const gridVariants = { hidden: {}, visible: { transition: { staggerChildren: skipEntrance ? 0 : 0.1 } } };
   return (
-    <div className="container">
-      {/* Hero Section */}
-      <section className="hero" style={{ paddingTop: '180px', minHeight: '100vh', textAlign: 'left', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <h1 style={{ 
-            fontFamily: "'Geist Pixel Variable', sans-serif", 
-            fontSize: 'clamp(3rem, 5vw + 1rem, 5rem)', 
-            letterSpacing: '-0.01em', 
-            lineHeight: 1.1, 
-            marginBottom: '24px',
-            color: 'var(--text-primary)'
-          }}>
-            Hi, I'm sumeitideas.<br/>
-            I build <span className="text-gradient">impactful</span><br/>
-            applications.
-          </h1>
-          
-          <p style={{ 
-            fontSize: '1.25rem', 
-            color: 'var(--text-secondary)', 
-            maxWidth: '600px', 
-            marginBottom: '48px',
-            lineHeight: 1.6
-          }}>
-            Building software that doesn't care if your hardware is ancient or futuristic.
-          </p>
-        </motion.div>
+    <div className="portfolio-container">
+      <section className="portfolio-hero">
+        <h1>Hi, I'm sumeitideas.<br />I build <span>impactful</span><br />applications.</h1>
+        <p>Building software that doesn't care if your hardware is ancient or futuristic.</p>
+        <a href="#work" className="portfolio-work-link" onClick={event => {
+          const section = document.getElementById('work');
+          if (!section) return;
+          event.preventDefault();
+          section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          section.focus({ preventScroll: true });
+        }}>Explore my work <ArrowDown size={18} aria-hidden="true" /></a>
       </section>
-
-      {/* Featured Work Section */}
-      <section id="work" style={{ paddingTop: '60px', paddingBottom: '120px' }}>
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          style={{ marginBottom: '40px' }}
-        >
-          <h2 style={{ fontFamily: "'Geist Pixel Variable', sans-serif", fontSize: '3rem', marginBottom: '8px', letterSpacing: '-0.01em', fontWeight: 'normal' }}>Featured Work</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>The projects I'm most proud of.</p>
-        </motion.div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-          
-          {/* Boomerang Spotlight Card */}
-          <Link to="/apps/boomerang" style={{ textDecoration: 'none' }}>
-            <motion.div 
-              whileHover={{ scale: 1.01, boxShadow: '20px 20px 40px #181a1d, -20px -20px 40px #2a2e33' }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              style={{ 
-                padding: 'clamp(32px, 5vw, 64px)', 
-                position: 'relative', 
-                overflow: 'hidden',
-                background: '#212428',
-                borderRadius: '32px',
-                boxShadow: '12px 12px 24px #1a1d20, -12px -12px 24px #282b30',
-                display: 'flex',
-                flexWrap: 'wrap-reverse',
-                gap: '48px',
-                alignItems: 'center'
-              }}
-            >
-              {/* Background Glow */}
-              <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '60%', height: '140%', background: 'radial-gradient(circle, rgba(140, 123, 255, 0.1) 0%, transparent 70%)', zIndex: 0 }} />
-
-              <div style={{ position: 'relative', zIndex: 1, flex: '1 1 100%' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-                  <img src="/Boomerang_Logo.png" alt="Boomerang Logo" style={{ height: '48px', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))' }} />
-                  <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: '2.5rem', color: '#ffffff', fontWeight: 700, margin: 0 }}>Boomerang</h3>
-                </div>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: '1.6', marginBottom: '32px', maxWidth: '800px' }}>
-                  A lightning-fast, zero-config file sharing application that seamlessly bridges devices using Bluetooth Low Energy and Wi-Fi. No arbitrary limits, no ads, just speed.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8C7BFF', fontSize: '0.9rem', fontWeight: 600, background: 'rgba(140, 123, 255, 0.1)', padding: '8px 16px', borderRadius: '100px' }}>
-                    <Zap size={16} /> No Speed Caps
-                  </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00C9A7', fontSize: '0.9rem', fontWeight: 600, background: 'rgba(0, 201, 167, 0.1)', padding: '8px 16px', borderRadius: '100px' }}>
-                    <ShieldCheck size={16} /> E2E Encrypted
-                  </span>
-                </div>
-              </div>
-              
-              <div style={{ position: 'absolute', top: '32px', right: '32px', background: 'rgba(255, 193, 7, 0.15)', color: '#FFC107', padding: '6px 16px', borderRadius: '100px', fontSize: '0.85rem', fontWeight: 600 }}>
-                Alpha
-              </div>
-            </motion.div>
-          </Link>
-
-          {/* Coming Soon Card */}
-          <motion.div 
-            className="glass-panel"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ 
-              padding: '60px', 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              border: '2px dashed rgba(255,255,255,0.05)',
-              background: 'transparent',
-              boxShadow: 'none'
-            }}
-          >
-            <Sparkles size={48} style={{ color: 'var(--text-secondary)', marginBottom: '24px', opacity: 0.3 }} />
-            <h3 style={{ fontFamily: "'Geist Pixel Variable', sans-serif", fontSize: '2rem', color: 'var(--text-secondary)', margin: 0, opacity: 0.5, letterSpacing: '-0.01em', fontWeight: 'normal' }}>More projects coming soon</h3>
-          </motion.div>
-
+      <section id="work" className="portfolio-work" aria-labelledby="featured-heading" tabIndex={-1}>
+        <div className="portfolio-section-heading">
+          <h2 id="featured-heading">Featured Work</h2>
+          <p>What I'm building, and what drives it.</p>
         </div>
+        <motion.div className="portfolio-bento-grid" variants={gridVariants}
+          initial={skipEntrance ? false : 'hidden'} whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }} onViewportEnter={() => { featuredWorkSeen = true; }}>
+          <motion.article className="bento-card bento-spotlight bento-glass-panel" variants={itemVariants}>
+            <div className="bento-card-top">
+              <img src="/Boomerang_Logo.png" alt="" className="bento-logo" />
+              <span className="bento-eyebrow">Featured project</span>
+            </div>
+            <div><h3>Boomerang</h3><p>Making devices work together across ecosystem boundaries. Explore the app, its approach to interoperability, and the thinking behind it.</p></div>
+            <Link to="/apps/boomerang" className="bento-card-action">Explore Boomerang <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </motion.article>
+          <motion.article className="bento-card bento-glass-panel" variants={itemVariants}>
+            <div className="bento-card-top"><UserRound size={24} aria-hidden="true" /><span className="bento-eyebrow">The creator</span></div>
+            <div><h3>Behind the ideas</h3><p>Get to know the person building them.</p></div>
+            <Link to="/about" className="bento-card-action">About me <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </motion.article>
+          <motion.article className="bento-card bento-glass-panel investments-showcase-card" variants={itemVariants}>
+            <div className="bento-card-top"><Wallet size={24} style={{ color: '#10b981' }} aria-hidden="true" /><span className="bento-eyebrow">Website</span></div>
+            <div><h3>Investments</h3><p>A personal-finance dashboard for expenses, income, subscriptions, and budgets.</p></div>
+            <button type="button" className="bento-card-action investments-showcase-trigger" aria-haspopup="dialog" onClick={() => investmentsDialog.current?.showModal()}>
+              Explore Investments <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
+          </motion.article>
+          <motion.article className="bento-card bento-glass-panel" variants={itemVariants}>
+            <div className="bento-card-top"><Waypoints size={24} aria-hidden="true" /><span className="bento-eyebrow">Interoperability</span></div>
+            <div><h3>Across boundaries</h3><p>Different devices, with more ways to work together.</p></div>
+          </motion.article>
+          <motion.article className="bento-card bento-glass-panel" variants={itemVariants}>
+            <div className="bento-card-top"><Sparkles size={24} aria-hidden="true" /><span className="bento-eyebrow">Coming soon</span></div>
+            <div><h3>Room for the next idea</h3><p>More projects and experiments to come.</p></div>
+          </motion.article>
+        </motion.div>
       </section>
-
-      {/* Floating Scroll Button */}
-      <AnimatePresence>
-        {showScroll && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 20, x: "-50%" }}
-            transition={{ duration: 0.3 }}
-            style={{
-              position: 'fixed',
-              bottom: '40px',
-              left: '50%',
-              zIndex: 50
-            }}
-          >
-            <motion.button 
-              onClick={scrollToWork}
-              whileHover={{ scale: 1.1, y: 5 }}
-              whileTap={{ scale: 0.95 }}
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                width: '56px',
-                height: '56px',
-                borderRadius: '28px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--text-primary)',
-                cursor: 'pointer',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
-                padding: 0
-              }}
-            >
-              <ArrowDown size={24} />
-            </motion.button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <dialog ref={investmentsDialog} className="investments-showcase"
+        aria-labelledby="investments-dialog-title" aria-describedby="investments-dialog-description"
+        onClick={event => {
+          if (event.target !== event.currentTarget) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
+        }}>
+        <form method="dialog" className="investments-showcase-close"><button aria-label="Close Investments showcase" autoFocus>×</button></form>
+        <Wallet size={40} color="#10b981" aria-hidden="true" />
+        <p className="bento-eyebrow">Your finances, in one place</p>
+        <h2 id="investments-dialog-title">Investments</h2>
+        <p id="investments-dialog-description">A personal-finance dashboard to help you understand where your money goes and plan what comes next.</p>
+        <div className="investments-showcase-features">
+          <div><h3>Track the everyday</h3><p>Organize expenses, income, and recurring subscriptions.</p></div>
+          <div><h3>See the bigger picture</h3><p>Review budgets, charts, and financial reports.</p></div>
+          <div><h3>Keep your records</h3><p>Save in this browser and export backups to take with you.</p></div>
+        </div>
+        <a className="investments-visit" href="/investments/2.1/index.html">Visit Investments 2.1 <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a className="investments-legacy" href="/investments/index.html">Open the original Investments 2.0</a>
+        <p className="investments-version-note">2.1 starts with the familiar 2.0 experience. Each version keeps separate records; use export/import to bring your data across.</p>
+      </dialog>
     </div>
   );
 }

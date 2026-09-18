@@ -1,0 +1,22 @@
+.fluid-wallpaper { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; z-index: 0; }
+.fluid-wallpaper-mesh { position: absolute; inset: 0; filter: blur(80px); }
+.fluid-wallpaper-orbit { position: absolute; width: min(65vmax,800px); height: min(65vmax,800px); mix-blend-mode: screen; opacity: .6; }
+.fluid-wallpaper-orbit-0 { top: -20%; left: -18%; }
+.fluid-wallpaper-orbit-1 { bottom: -25%; right: -15%; }
+.fluid-wallpaper-orbit-2 { top: 18%; left: 30%; width: min(50vmax,650px); height: min(50vmax,650px); opacity: .5; }
+.fluid-wallpaper-orbit-3 { bottom: 10%; left: 8%; width: min(40vmax,500px); height: min(40vmax,500px); opacity: .6; }
+.fluid-wallpaper-blob { width: 100%; height: 100%; border-radius: 45% 55% 65% 35%; }
+.fluid-wallpaper[data-animated="true"] .fluid-wallpaper-blob { animation: fluid-wallpaper-drift calc(31s * var(--fluid-speed)) ease-in-out infinite; animation-play-state: var(--fluid-play); }
+.fluid-wallpaper[data-animated="true"] .fluid-wallpaper-orbit-1 .fluid-wallpaper-blob { animation-duration: calc(23s * var(--fluid-speed)); animation-direction: reverse; }
+.fluid-wallpaper[data-animated="true"] .fluid-wallpaper-orbit-2 .fluid-wallpaper-blob { animation-duration: calc(19s * var(--fluid-speed)); animation-delay: -9s; }
+.fluid-wallpaper[data-animated="true"] .fluid-wallpaper-orbit-3 .fluid-wallpaper-blob { animation-duration: calc(35s * var(--fluid-speed)); animation-delay: -4s; }
+.fluid-wallpaper[data-quality="subtle"] .fluid-wallpaper-mesh { filter: blur(55px); }
+.fluid-wallpaper[data-quality="subtle"] .fluid-wallpaper-orbit { opacity: .35; width: min(55vmax,550px); height: min(55vmax,550px); }
+.fluid-wallpaper[data-appearance="light"] .fluid-wallpaper-orbit { mix-blend-mode: multiply; opacity: .3; }
+@keyframes fluid-wallpaper-drift {
+  0%,100% { transform: translate(0,0) scale(1) rotate(0deg); }
+  25% { transform: translate(15%,-10%) scale(1.12) rotate(35deg); }
+  50% { transform: translate(-10%,12%) scale(.92) rotate(65deg); }
+  75% { transform: translate(8%,5%) scale(1.08) rotate(25deg); }
+}
+@media (prefers-reduced-motion: reduce) { .fluid-wallpaper .fluid-wallpaper-blob { animation: none !important; } }
