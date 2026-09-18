@@ -58,6 +58,12 @@ body {
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
+@supports (backdrop-filter: blur(1px)) {
+  .portfolio-shell .bento-glass-panel {
+    backdrop-filter: blur(12px);
+  }
+}
+
 @media (hover: hover) {
   .portfolio-shell .bento-glass-panel:hover {
     border-color: rgba(255, 255, 255, 0.15);

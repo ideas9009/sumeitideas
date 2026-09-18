@@ -13,6 +13,7 @@
 /* Navigation */
 .portfolio-shell .portfolio-nav-position { position: fixed; top: 24px; inset-inline: 12px; z-index: 100; display: flex; justify-content: center; pointer-events: none; }
 .portfolio-shell .portfolio-pill { max-width: 100%; overflow: hidden; pointer-events: auto; background: rgba(0,0,0,.4); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 8px 32px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.1); }
+@supports (backdrop-filter: blur(1px)) { .portfolio-shell .portfolio-pill { backdrop-filter: blur(24px); } }
 .portfolio-shell .portfolio-nav-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px; }
 .portfolio-shell .portfolio-brand { margin-right: auto; font-weight: 700; letter-spacing: -.04em; }
 .portfolio-shell .portfolio-nav-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--portfolio-muted); font-size: .875rem; }
