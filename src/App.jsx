@@ -31,7 +31,7 @@ function ScrollToTop() {
     const isBoomerang = llmsPath === '/apps/boomerang/llms.txt';
     const title = isBoomerang ? 'Boomerang — Local-first file sharing' : 'sumeitideas';
     const description = isBoomerang
-      ? 'Explore Boomerang, a prerelease local-first file-sharing app with trusted-device pairing. Compare AirDrop, Quick Share and LocalSend, with current limitations.'
+      ? 'Boomerang v0.1.0 Alpha is available for Windows 10+ and macOS 10.13+. Android 8+ is coming to Google Play. Explore local-first sharing and trusted-device pairing.'
       : 'Portfolio of sumeitideas. Cross-platform tools that keep old hardware useful.';
     for (const [attribute, key, value] of [
       ['name', 'description', description],

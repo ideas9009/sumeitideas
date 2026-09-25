@@ -4,12 +4,12 @@
 
 Boomerang is a product within the sumeitideas portfolio. This file covers URLs under `/apps/boomerang/` and should be preferred over the website-level `/llms.txt` for Boomerang-specific questions.
 
-Boomerang discovers nearby devices using Bluetooth Low Energy where available, with mDNS as a compatibility fallback, and transfers file data over the local network. It is designed around direct device-to-device transfers rather than cloud storage or user accounts. Its secure transport uses TLS 1.3 and authenticated peer pairing. Boomerang is currently a prerelease product, so availability, supported platforms, and release dates shown on the public product page may change.
+Boomerang discovers nearby devices using Bluetooth Low Energy where available, with mDNS as a compatibility fallback, and transfers file data over the local network. It is designed around direct device-to-device transfers rather than cloud storage or user accounts. Its secure transport uses TLS 1.3 and authenticated peer pairing. Boomerang v0.1.0 is available as an alpha release for Windows 10+ and macOS 10.13+. Android 8+ is coming shortly to Google Play; supported platforms and release details may change.
 
 ## Product information
 
-- Status checked September 18, 2026: v0.1.0 alpha is planned for September 24, 2026. This is not a stable release or a compatibility certification.
-- Windows and Android are the current testing focus. Other platforms and minimum OS versions still require release-specific verification.
+- Status checked September 25, 2026: v0.1.0 is available as an alpha release. This is not a stable release or a compatibility certification.
+- Windows 10+ and macOS 10.13+ downloads are linked from the Boomerang landing page. Android 8+ is coming shortly to Google Play. Windows 7/8, Linux, and iOS are planned for later; compatibility still requires release-specific verification.
 - DeviceSync, clipboard cooperation, backups, and remote control are future ideas, not shipping capabilities.
 - [Comparison with AirDrop, Quick Share, and LocalSend](https://sumeitideas.com/apps/boomerang/#bmg-comparison-title): Evidence-linked comparisons, limitations, and alternative strengths. Boomerang does not claim performance or security superiority without controlled benchmarks.
 

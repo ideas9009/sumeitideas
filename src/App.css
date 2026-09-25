@@ -29,6 +29,11 @@
 .portfolio-shell .portfolio-feature-link > svg { margin-left: auto; flex-shrink: 0; }
 
 /* Homepage */
+.portfolio-shell .portfolio-announcement { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 14px; width: fit-content; max-width: 100%; margin: 20px auto 0; padding: 10px 18px; border: 1px solid rgba(140,123,255,.28); border-radius: 999px; background: rgba(140,123,255,.1); color: var(--portfolio-text); text-align: center; font-size: .9rem; line-height: 1.4; }
+.portfolio-shell .portfolio-announcement-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #8c7bff; box-shadow: 0 0 12px rgba(140,123,255,.65); }
+.portfolio-shell .portfolio-announcement-link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #b2a7ff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-shell .portfolio-announcement-link:hover { color: #d8d1ff; }
+.portfolio-shell .portfolio-announcement-link:focus-visible { outline: 2px solid #b2a7ff; outline-offset: 3px; border-radius: 4px; }
 .portfolio-shell .investments-showcase-card { position: relative; }
 .portfolio-shell .investments-showcase-trigger { border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; text-align: left; }
 .portfolio-shell .investments-showcase-trigger::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
@@ -70,6 +75,7 @@
   .portfolio-shell .portfolio-bento-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
+  .portfolio-shell .portfolio-announcement { width: 100%; border-radius: 18px; padding: 12px 16px; }
   .portfolio-shell .portfolio-bento-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .portfolio-shell .bento-spotlight { grid-column: auto; grid-row: auto; min-height: 360px; }
   .portfolio-shell .portfolio-nav-row { gap: 8px; padding-inline: 12px; }

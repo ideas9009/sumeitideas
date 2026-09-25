@@ -22,6 +22,13 @@ export default function Home() {
   const gridVariants = { hidden: {}, visible: { transition: { staggerChildren: skipEntrance ? 0 : 0.1 } } };
   return (
     <div className="portfolio-container">
+      <aside className="portfolio-announcement" aria-label="Boomerang release announcement">
+        <span className="portfolio-announcement-dot" aria-hidden="true" />
+        <p>Boomerang Alpha v0.1.0 is released.</p>
+        <Link to="/apps/boomerang" className="portfolio-announcement-link">
+          Check it out <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </aside>
       <section className="portfolio-hero">
         <h1>Hi, I'm sumeitideas.<br />I build <span>impactful</span><br />applications.</h1>
         <p>Building software that doesn't care if your hardware is ancient or futuristic.</p>

@@ -12,14 +12,14 @@ try {
   let html = await readFile(path.join(root, 'dist/index.html'), 'utf8');
   assert.ok(html.includes('<div id="root"></div>'), 'Missing root marker');
   html = html.replace('<div id="root"></div>', () => '<div id="root">' + body + '</div>');
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>Boomerang — Local-first file sharing · Alpha preview</title>');
+  html = html.replace(/<title>[^<]*<\/title>/, '<title>Boomerang v0.1.0 Alpha — Local-first file sharing</title>');
   html = html.replace(/<meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>\s*/g, '');
   html = html.replace('href="/llms.txt"', 'href="/apps/boomerang/llms.txt"');
   html = html.replaceAll('/sumeitideas-favicon', '/boomerang-favicon').replaceAll('/sumeitideas-apple-touch-icon', '/boomerang-apple-touch-icon');
-  html = html.replace('</head>', `<meta name="description" content="Explore Boomerang, a prerelease local-first file-sharing app with trusted-device pairing. Compare AirDrop, Quick Share and LocalSend, with current limitations." />
+  html = html.replace('</head>', `<meta name="description" content="Boomerang v0.1.0 Alpha is available for Windows 10+ and macOS 10.13+. Android 8+ is coming to Google Play. Explore local-first sharing and trusted-device pairing." />
     <link rel="canonical" href="https://sumeitideas.com/apps/boomerang/" />
     <meta property="og:title" content="Boomerang — Local-first file sharing" />
-    <meta property="og:description" content="Alpha preview: local-network transfers, trusted-device pairing, and honest comparisons." />
+    <meta property="og:description" content="Boomerang v0.1.0 Alpha is available for Windows and macOS. Android is coming to Google Play." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sumeitideas.com/apps/boomerang/" />
     <meta property="og:image" content="https://sumeitideas.com/Boomerang_Logo.png" />
@@ -28,7 +28,10 @@ try {
   const readable = body.replace(/<!--.*?-->/g, '');
   for (const name of ['AirDrop', 'Quick Share', 'LocalSend']) assert.ok(readable.includes('Boomerang vs ' + name));
   assert.equal((body.match(/<details[ >]/g) || []).length, 3);
-  assert.ok(body.includes('Boomerang is prerelease.'));
+  assert.ok(body.includes('Boomerang v0.1.0 is available now as an alpha release.'));
+  for (const asset of ['Boomerang_english.msi', 'Boomerang_english.dmg']) {
+    assert.ok(body.includes('https://github.com/ideas9009/Boomerang/releases/download/v0.1.0/' + asset));
+  }
   assert.ok(!html.includes('property="og:url" content="https://sumeitideas.com/"'));
   await mkdir(path.join(root, 'dist/apps/boomerang'), { recursive: true });
   await writeFile(path.join(root, 'dist/apps/boomerang/index.html'), html);
