@@ -89,6 +89,34 @@ const FeatureCard = ({ icon: Icon, title, description, color = tokens.accent }) 
   );
 };
 
+function ArchiveNotice() {
+  const dialogRef = useRef(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    const restoreScroll = () => { document.body.style.overflow = previousOverflow; };
+    dialog.addEventListener('close', restoreScroll);
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      dialog.removeEventListener('close', restoreScroll);
+      dialog.close();
+      restoreScroll();
+    };
+  }, []);
+
+  return <dialog ref={dialogRef} className="bmg-archive-notice" aria-labelledby="bmg-archive-title" aria-describedby="bmg-archive-description">
+    <p className="bmg-archive-label">Project update</p>
+    <h2 id="bmg-archive-title">Boomerang is archived</h2>
+    <div id="bmg-archive-description">
+      <p>I’ve decided to archive Boomerang because of Google Play’s requirement for 12 testers and Quick Share’s introduction of AirDrop support.</p>
+      <p>This page remains available as an archive of the project. Thank you for your interest and support.</p>
+    </div>
+    <form method="dialog"><button autoFocus>Continue to archived page</button></form>
+    <Link to="/">Back to sumeitideas</Link>
+  </dialog>;
+}
+
 export default function BoomerangHome() {
   useRouteMeta('Boomerang — sumeitideas', 'boomerang');
   const [showDevInfo, setShowDevInfo] = useState(false);
@@ -160,6 +188,7 @@ export default function BoomerangHome() {
       color: tokens.textPrimary,
       position: 'relative',
     }}>
+      <ArchiveNotice />
       {/* Neumorphic Navbar */}
       <motion.div
         className="bmg-product-nav"

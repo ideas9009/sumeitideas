@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Outlet, Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 function PortfolioNav() {
   const reduceMotion = useReducedMotion();
@@ -27,7 +27,7 @@ function PortfolioNav() {
         <div className="portfolio-nav-row">
           <Link to="/" className="portfolio-brand">sumeitideas</Link>
           <button type="button" className="portfolio-menu-toggle"
-            aria-label={expanded ? 'Collapse featured project' : 'Show featured project'}
+            aria-label={expanded ? 'Collapse menu' : 'Show menu'}
             aria-expanded={expanded} aria-controls="portfolio-nav-extra"
             onClick={() => setExpanded(value => !value)}>
             <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={transition}>
@@ -43,12 +43,6 @@ function PortfolioNav() {
               <NavLink to="/" end className="portfolio-nav-link">Home</NavLink>
               <NavLink to="/about" className="portfolio-nav-link">About</NavLink>
             </div>
-            <p className="portfolio-feature-label">Featured App</p>
-            <Link to="/apps/boomerang" className="portfolio-feature-link">
-              <img src="/Boomerang_Logo.png" alt="" />
-              <span><strong>Boomerang</strong><small>Explore the project</small></span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
           </div>
         </motion.div>
       </motion.nav>

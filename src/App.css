@@ -81,3 +81,28 @@
   .portfolio-shell .portfolio-nav-row { gap: 8px; padding-inline: 12px; }
   .portfolio-shell .portfolio-brand { font-size: .875rem; }
 }
+
+/* Overture wordmark: regular Montserrat with generous tracking. */
+.portfolio-shell .portfolio-overture {
+  padding: clamp(70px, 12vw, 150px) 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  text-align: center;
+}
+.portfolio-shell .portfolio-overture h2 {
+  margin: 0;
+  padding-left: .485em;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(22px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: .485em;
+  color: #fff;
+}
+.portfolio-shell .portfolio-overture p {
+  margin: 24px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #a1a1aa;
+}
+
+.portfolio-shell .investments-showcase-card h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }
