@@ -23,6 +23,7 @@ async function start(){
   server.requestTimeout=30000;
   // WebSockets are reserved for later. Reject cross-origin upgrades even though no route upgrades yet.
   server.on('upgrade',(request,socket)=>{
+    socket.on('error',()=>socket.destroy());
     const status=acceptsOrigin(request.headers.origin,config.appOrigin)?'404 Not Found':'403 Forbidden';
     socket.end('HTTP/1.1 '+status+'\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
   });
