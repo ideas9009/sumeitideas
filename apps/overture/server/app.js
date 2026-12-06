@@ -4,6 +4,7 @@ import {bodyLimit} from 'hono/body-limit';
 import {secureHeaders} from 'hono/secure-headers';
 import {getConnInfo} from '@hono/node-server/conninfo';
 import {allowedMethods,createRateLimiter,originDecision} from './policy.js';
+import {accountRoutes} from './accountRoutes.js';
 
 export function createApp({config,storage,log=console.log}) {
   const app=new Hono();
@@ -56,6 +57,7 @@ export function createApp({config,storage,log=console.log}) {
     try{await storage.checkHealth();}catch{return c.json({status:'unavailable'},503);}
     return c.json({status:'ok'});
   });
+  accountRoutes(app,{config,storage});
   app.notFound(c=>c.json({error:'not_found'},404));
   app.onError((_error,c)=>c.json({error:'internal_error'},500));
   return app;

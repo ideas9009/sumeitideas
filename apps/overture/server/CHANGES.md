@@ -7,3 +7,10 @@
 
 Manual checks after deployment: verify `/health`, a valid CORS preflight, rejection of a different Origin on a write, and HTTPS for the custom API domain.
 
+# S1 — Accounts
+
+- Added Google and Microsoft authorization code flow with PKCE, nonce and browser-bound, one-time state.
+- Added database sessions, account export/deletion, identity linking/unlinking, and session-bound CSRF. Account deletion removes identities, sessions and pending linked flows by cascade.
+- Added the `jose` server dependency for ID token signature and claim validation. No frontend dependency was added.
+- Application data remains local during S1. File sync and cloud-file export are scheduled for S3.
+

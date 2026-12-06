@@ -33,14 +33,31 @@ The service logs request IDs, methods, status codes and durations. It does not l
 
 After the first deploy, check `/health` on the Render service URL. Then add `api.sumeitideas.com` in the web service's **Settings → Custom Domains**. In Cloudflare, open **sumeitideas.com → DNS → Records → Add record**. Use type **CNAME**, name **api**, target **the hostname shown by Render**, proxy status **DNS only**, and TTL **Auto**. Return to Render to verify the domain and wait for its TLS certificate. Then check `https://api.sumeitideas.com/health`. Leave the frontend hostname for S2.
 
-## OAuth callback reservations for S1
+## Register providers for S1
 
 | Provider | Production | Local development |
 |---|---|---|
 | Google | `https://api.sumeitideas.com/auth/google/callback` | `http://localhost:3001/auth/google/callback` |
 | Microsoft | `https://api.sumeitideas.com/auth/microsoft/callback` | `http://localhost:3001/auth/microsoft/callback` |
 
-OAuth routes, sessions and secrets are added in S1. Wait for that stage's registration and environment steps.
+### Google Cloud
+
+1. In Google Cloud Console, select the dedicated test project. Open **Google Auth Platform → Branding**. Set the app name to **Overture**, choose an account you control for **User support email** and enter the operator's address under **Developer contact information**. The owner supplies and approves those addresses.
+2. Under **Audience**, select **External** and keep the project in **Testing** for this preview. If Google restricts access during consent, add the intended disposable Google account under **Test users**. The owner controls the testing audience and approves publication separately.
+3. Open **Clients → Create client → Web application**. Name it **Skyspace Test**, add both Google callback URLs above under **Authorized redirect URIs**, and leave JavaScript origins blank. The owner creates the credential and keeps the downloaded JSON private.
+4. On the hosted service, set `GOOGLE_CLIENT_ID` from `client_id` and `GOOGLE_CLIENT_SECRET` from `client_secret`. Before broader publication, enter the deployed application home, reviewed privacy and terms URLs, and the authorized domain `sumeitideas.com` as required by Google.
+
+### Microsoft Entra
+
+1. Open **App registrations → New registration**. Enter **Skyspace Test** and choose **Any Entra ID Tenant + Personal Microsoft accounts**. Choose **Web**, enter the production Microsoft callback above, and review the Microsoft Platform Policies. The owner clicks **Register**.
+2. Open **Authentication → Add Redirect URI → Web** and add the localhost Microsoft URI in the table. Leave implicit grant disabled. Sign-in requests only `openid email profile` and do not use Microsoft Graph.
+3. Copy **Application (client) ID** from **Overview** to `MICROSOFT_CLIENT_ID`. Under **Certificates & secrets → Client secrets → New client secret**, the owner adds **Skyspace test API** with **90 days (3 months)** for this preview. Copy the secret **Value** directly into `MICROSOFT_CLIENT_SECRET`. Tenant administrators may restrict organizational account consent.
+
+### Configure the build
+
+Enter server values only in **skyspace-test-api → Environment** or in a private server `.env` for development. The web app uses the public `VITE_SKYSPACE_API_ORIGIN` value at build time. Keep server secrets out of frontend variables, source, GitHub issues and chat. For localhost use the same hostname on `APP_ORIGIN` and `API_ORIGIN` and set `DEV=true`. The local HTTP example uses dedicated development cookie names. The hosted API uses the Secure, HttpOnly, host-only `__Host-skyspace_session` cookie with `SameSite=Lax`.
+
+After deploying S1, verify `/health` and confirm `/auth/providers` lists both provider names. Run a browser sign-in test from the configured app origin. Have legal counsel review the draft policies, placeholders, retention and operator details before public use.
 
 ## Durability and cold starts
 

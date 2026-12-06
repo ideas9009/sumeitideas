@@ -27,10 +27,17 @@ export function readConfig(env) {
   const appOrigin=origin(env.APP_ORIGIN,'APP_ORIGIN',dev);
   const apiOrigin=origin(env.API_ORIGIN,'API_ORIGIN',dev);
   if(appOrigin===apiOrigin)throw Error('APP_ORIGIN and API_ORIGIN must be different');
+  if(dev&&new URL(appOrigin).hostname!==new URL(apiOrigin).hostname)throw Error('Development origins must use the same loopback hostname');
+  const providers={};
+  for(const name of ['google','microsoft']){
+    const prefix=name.toUpperCase(),clientId=env[prefix+'_CLIENT_ID'],secret=env[prefix+'_CLIENT_SECRET'];
+    if(Boolean(clientId)!==Boolean(secret))throw Error(prefix+' client ID and secret must be configured together');
+    if(clientId)providers[name]={clientId,secret};
+  }
 
   return Object.freeze({
     dev,port,appOrigin,apiOrigin,databaseUrl:databaseUrl(env.DATABASE_URL),
-    hostname:dev?'127.0.0.1':'0.0.0.0',
+    hostname:dev?'127.0.0.1':'0.0.0.0',providers,
   });
 }
 

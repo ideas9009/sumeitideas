@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
 import {Pool} from 'pg';
+import {accountStorage} from './accountStorage.js';
 
 const folder=new URL('./',import.meta.url);
 
@@ -9,6 +10,7 @@ export function createPostgres(connectionString) {
   pool.on('error',()=>console.error(JSON.stringify({event:'database_idle_connection_error'})));
 
   return {
+    ...accountStorage(pool),
     async checkHealth() {
       await pool.query({text:'SELECT 1',query_timeout:2000});
     },
