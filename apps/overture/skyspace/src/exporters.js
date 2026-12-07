@@ -112,6 +112,18 @@ const css='body{margin:24px auto;max-width:960px;padding:0 16px;font:16px system
 function html(file,body,extra=''){
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(file.title)+'</title><style>'+css+'</style></head><body>'+body+extra+'</body></html>';
 }
+export function viewOnlyHTML(file){
+  if(file.kind==='write')return html(file,documentBody(file));
+  if(file.kind==='deck')return html(file,deckBody(file));
+  const sheet=currentSheet(file),size=extent(sheet,0,0),memo=new Map();
+  const rows=Math.min(size.rows,200),columns=Math.min(size.cols,60);
+  const table=Array.from({length:rows},(_,row)=>'<tr>'+Array.from({length:columns},(_,column)=>{
+    const value=cellValue(sheet.content,addressAt(row,column),sheet.formatting,new Set(),memo);
+    return '<td>'+escapeHTML(typeof value==='object'?(value.values??[]).join(' '):value)+'</td>';
+  }).join('')+'</tr>').join('');
+  const note=size.rows>rows||size.cols>columns?'<p>The preview shows the first '+rows+' rows and '+columns+' columns.</p>':'';
+  return html(file,note+'<table>'+table+'</table>');
+}
 function printHTML(source){
   const frame=document.createElement('iframe');
   frame.title='Print preview';frame.style.cssText='position:fixed;width:1px;height:1px;bottom:0;border:0;opacity:0;pointer-events:none';

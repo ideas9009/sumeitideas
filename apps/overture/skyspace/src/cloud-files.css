@@ -1,0 +1,18 @@
+@layer app {
+  .cloud-panel {margin-block:16px;padding:12px 16px;border:1px solid var(--overture-line);border-radius:12px}
+  .cloud-panel-heading,.cloud-file-row,.cloud-bar,.cloud-share-list li {
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .cloud-file-row {border-top:1px solid var(--overture-line);padding-block:8px}
+  .cloud-panel a,.cloud-share a,.cloud-bar a {color:var(--overture-accent)}
+  .cloud-bar {
+    position:fixed;right:16px;bottom:10px;max-width:calc(100vw - 32px);z-index:75;
+    background:var(--overture-panel);color:var(--overture-ink);border:1px solid var(--overture-line);
+    border-radius:10px;padding:6px 9px;
+  }
+  .cloud-bar p {margin:0}
+  .cloud-share form,.cloud-share-list {display:grid;gap:8px}
+  .cloud-share input,.cloud-share select {min-height:32px}
+  .cloud-preview {max-width:1000px;margin:auto;padding:16px;color:var(--overture-ink)}
+  .cloud-preview iframe {width:100%;height:calc(100dvh - 140px);border:0;background:white}
+}

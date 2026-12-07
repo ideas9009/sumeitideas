@@ -13,6 +13,10 @@ import {exportFile, maxImportBytes, nativeFileAccept, parseNativeFile} from './n
 import {Icon} from './icons.jsx';
 import {AppDock} from './AppDock.jsx';
 import {AccountMenu} from './AccountMenu.jsx';
+import {CloudPage} from './CloudPage.jsx';
+import {CloudFiles,ShareDialog} from './CloudFiles.jsx';
+import {cloudIdValid} from './cloudApi.js';
+import {useCloudAccount} from './useCloudAccount.js';
 import {FontGallery} from './FontGallery.jsx';
 import {fileUrl,useWorkspace,useWorkspaceSetting} from './workspace.js';
 import {flushFile,workspaceSnapshot} from './workspaceStore.js';
@@ -32,6 +36,7 @@ function AppIcon({kind}) {
 const templateNames={write:'Screenplay',grid:'Budget Tracker',deck:'Pitch Deck'};
 function App() {
   const {files, loading, storageMessage, mutate, changeFile} = useWorkspace();
+  const {session,unavailable}=useCloudAccount();
   const {showButtonLabels}=useWorkspaceSetting(preferencesKey);
   const [view, setView] = useState('home');
   const [filter,setFilter] = useState('all');
@@ -162,6 +167,7 @@ function App() {
           </section>
         </>}
         {view==='home'&&!searching&&<Segments label="Recent files filter" value={filter} onChange={setFilter} options={[['all','All'],...Object.entries(apps).map(([kind,app])=>[kind,app.name])]} />}
+        {view==='home'&&!searching&&<CloudFiles session={session} unavailable={unavailable}/>}
         {view === "fonts" && !searching ? <FontGallery /> : <section className="files-section" aria-labelledby="files-title">
           <div className="section-heading"><div><h2 id="files-title">{searching ? 'Search results' : apps[view]?.name ?? (view === 'home' ? 'Recent files' : 'All files')}</h2>
             {!searching && apps[view] && <p>{apps[view].description}</p>}
@@ -218,6 +224,7 @@ function Modal({title, children, onClose}) {
 }
 function FilePage({id}) {
   const {files, loading, storageError, storageMessage, changeFile} = useWorkspace();
+  const {session}=useCloudAccount();
   const file = files.find(item => item.id === id);
   useEffect(() => {
     if (file) acknowledgeDetachedEditor();
@@ -227,10 +234,12 @@ function FilePage({id}) {
   }, [file?.title, file?.kind, loading]);
   return <main className="dedicated-editor" data-app={file?.kind}>
     {storageMessage&&<p className="storage-error" role="alert">{storageMessage}</p>}
+    {file&&session?.account&&<aside className="cloud-bar" aria-label="Cloud file sharing"><ShareDialog file={file} session={session}/></aside>}
     {loading?<p role="status">Loading file…</p>:file ? <EditorShell key={file.id} kind={file.kind}><Editor file={file} onChange={(changes,options)=>changeFile(file.id,changes,options)} storageError={storageError} /></EditorShell> :
       <section className="empty-state"><Icon name="folder" size={28} /><h1>File unavailable</h1><p>This file may have been deleted or saved in another browser profile.</p><a href="./" onClick={returnToWorkspace}>Open the workspace</a></section>}
   </main>;
 }
-const fileId = new URLSearchParams(window.location.search).get('file');
-createRoot(document.getElementById('root')).render(fileId ? <FilePage id={fileId} /> : <App />);
+const params=new URLSearchParams(window.location.search);
+const fileId=params.get('file'),cloudId=params.get('cloud');
+createRoot(document.getElementById('root')).render(cloudIdValid(cloudId)?<CloudPage id={cloudId}/>:fileId?<FilePage id={fileId}/>:<App/>);
 

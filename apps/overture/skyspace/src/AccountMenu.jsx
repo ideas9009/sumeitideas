@@ -1,29 +1,13 @@
 import './account.css';
 import React,{useEffect,useRef,useState} from 'react';
-import {accountMessages,accountSyncKey,normalizeApiOrigin,storeSelection,syncPreference} from './accountModel.js';
+import {accountMessages,accountSyncKey,storeSelection,syncPreference} from './accountModel.js';
+import {cloudApi as api,cloudAuthChanged,cloudRequest as request} from './cloudApi.js';
 import {commandFor} from './commandRegistry.js';
 import {Button} from './SkyspaceUI.jsx';
 import {useWorkspaceSetting} from './workspace.js';
 import {updateSetting} from './workspaceStore.js';
 
-const api=normalizeApiOrigin(import.meta.env.VITE_SKYSPACE_API_ORIGIN,import.meta.env.DEV);
 const providers={google:'Google',microsoft:'Microsoft'};
-
-async function request(path,{method='GET',csrf,data,signal=AbortSignal.timeout(12000)}={}){
-  if(!api)throw Error('offline');
-  const headers={};
-  if(csrf)headers['X-CSRF-Token']=csrf;
-  if(data)headers['Content-Type']='application/json';
-  const response=await fetch(api+path,{
-    method,headers,credentials:'include',cache:'no-store',redirect:'error',signal,
-    body:data?JSON.stringify(data):undefined,
-  });
-  if(!response.ok){
-    const payload=await response.json().catch(()=>({}));
-    throw Error(payload.error??'unavailable');
-  }
-  if(response.status!==204)return response.json();
-}
 
 function ProviderMark({provider}){
   if(provider==='microsoft')return <svg width="18" height="18" viewBox="0 0 23 23" aria-hidden="true">
@@ -186,6 +170,7 @@ export function AccountMenu({files,loading}){
           <Button onClick={()=>open('link')}>Link another sign-in</Button>
           <Button disabled={waiting} onClick={()=>void act(async()=>{
             await change('/auth/logout','POST');
+            window.dispatchEvent(new Event(cloudAuthChanged));
             setCurrent(null);setMessage('Signed out. Local files remain on this device.');
             void loadProviders();
           })}>Sign out</Button>
@@ -197,6 +182,7 @@ export function AccountMenu({files,loading}){
           {providers[identity.provider]}{identity.email?' · '+identity.email:''}{' '}
           {account.identities.length>1&&<Button tone="ghost" disabled={waiting} onClick={()=>void act(async()=>{
             await change('/me/identities/'+identity.provider,'DELETE',{subject:identity.subject});
+            window.dispatchEvent(new Event(cloudAuthChanged));
             await refresh();
             setMessage('Sign-in unlinked. If you removed the current sign-in, use the remaining one next time.');
           })}>Unlink</Button>}
@@ -213,7 +199,7 @@ export function AccountMenu({files,loading}){
         <li><strong>Offline only</strong> · Default. Files stay in this browser.</li>
         <li><strong>Synced</strong> · Opt in per file. Files will stay on the server until you delete them.</li>
         <li><strong>Live AI session</strong> · Temporary mode planned for later.</li>
-      </ul><p>Sync is unavailable in this sign-in preview.</p>
+      </ul><p>Open a local file and choose Share file to start a collaborative cloud copy.</p>
         <label><input type="checkbox" checked={pref.all} disabled={waiting||!account} onChange={event=>{
           const all=event.target.checked;
           void act(async()=>{if(!await updateSetting(preferenceKey,value=>({...syncPreference(value),all})))throw Error('consent_storage');});
@@ -224,6 +210,7 @@ export function AccountMenu({files,loading}){
       {panel==='delete'&&<><p>This permanently deletes the cloud account, its linked sign-ins and all data stored for it. Your local files stay in this browser.</p>
         <form onSubmit={event=>{event.preventDefault();if(confirmation!=='DELETE')return;void act(async()=>{
           await change('/me','DELETE',{confirmation});
+          window.dispatchEvent(new Event(cloudAuthChanged));
           setCurrent(null);setPanel('account');setMessage('Cloud data deleted. Local files remain on this device.');
         });}}>
           <label>Type DELETE to confirm <input value={confirmation} onChange={event=>setConfirmation(event.target.value)} autoComplete="off"/></label>

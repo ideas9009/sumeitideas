@@ -8,6 +8,7 @@ import {ScriptComments,ScriptPageControls,ScriptSpacing,ScriptTable} from './Scr
 import {OutlineDeck} from './ExpertControls.jsx';
 import {SuiteHeader} from './SuiteRibbon.jsx';
 import {editingOrigin} from './fileCommits.js';
+import {mapTextOffset} from './cloudMerge.js';
 import {useWorkspaceSetting} from './workspace.js';
 import {preferencesKey} from './preferences.js';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
@@ -105,7 +106,36 @@ function documentDetails(surface) {
   };
 }
 
-export function WriteEditor({file,onChange,onExport,storageError,history}) {
+function replaceSharedContent(root,html){
+  const current=document.getSelection();
+  if(!current?.anchorNode||!root.contains(current.anchorNode)||!root.contains(current.focusNode)){
+    root.innerHTML=html;
+    return null;
+  }
+  function offset(node,position){
+    const range=document.createRange();
+    range.selectNodeContents(root);
+    range.setEnd(node,position);
+    return range.toString().length;
+  }
+  const before=root.textContent;
+  const anchor=offset(current.anchorNode,current.anchorOffset),focus=offset(current.focusNode,current.focusOffset);
+  root.innerHTML=html;
+  function point(index){
+    let remaining=mapTextOffset(before,root.textContent,index);
+    const nodes=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=nodes.nextNode())){
+      if(remaining<=node.length)return [node,remaining];
+      remaining-=node.length;
+    }
+    return [root,root.childNodes.length];
+  }
+  current.setBaseAndExtent(...point(anchor),...point(focus));
+  return current.rangeCount?current.getRangeAt(0).cloneRange():null;
+}
+
+export function WriteEditor({file,onChange,onExport,storageError,history,cloud}) {
   const {showButtonLabels}=useWorkspaceSetting(preferencesKey);
   const editor = useRef(null);
   const sheet = useRef(null);
@@ -164,8 +194,11 @@ export function WriteEditor({file,onChange,onExport,storageError,history}) {
 
   useEffect(() => {
     if (editor.current.innerHTML !== file.content) {
-      editor.current.innerHTML = file.content;
-      selection.current = null;
+      if(cloud)selection.current=replaceSharedContent(editor.current,file.content);
+      else{
+        editor.current.innerHTML = file.content;
+        selection.current = null;
+      }
     }
     loadDocumentFonts(sheet.current);
     setDetails(documentDetails(editor.current));
@@ -663,7 +696,7 @@ export function WriteEditor({file,onChange,onExport,storageError,history}) {
   return <section className="skywrite-editor script-studio" onKeyDown={shortcut}
     onPointerMove={event => { if (!wheel) lastPointer.current = {x:event.clientX,y:event.clientY}; }}>
     <style>{'@page{size:' + layout.orientation + ';margin:' + ({narrow:'10mm',normal:'20mm',wide:'29mm'}[layout.margin]) + '}'}</style>
-    <SuiteHeader {...{file,onChange,onExport,storageError}} tabs={inspectorTabs}
+    <SuiteHeader {...{file,onChange,onExport,storageError,cloud}} tabs={inspectorTabs}
       actions={<><IconButton command="undo" icon="undo" showLabel={showButtonLabels} disabled={!history.canUndo} onClick={history.undo}/>
         <IconButton command="redo" icon="redo" showLabel={showButtonLabels} disabled={!history.canRedo} onClick={history.redo}/></>}
       quick={<IconButton command="insert" icon="insert" className="sky-quick-insert" showLabel={showButtonLabels}

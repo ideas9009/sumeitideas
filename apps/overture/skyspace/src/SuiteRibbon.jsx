@@ -34,10 +34,11 @@ function fileText(file) {
   return Array.from({length:lastRow},(_,i) => columns.slice(0,lastCol+1).map(col => cellValue(sheet.content,col+(i+1),sheet.formatting)).join('\t')).join('\n');
 }
 
-export function SuiteHeader({file,onChange,onExport,storageError,actions,quick,tabs,mobileQuick}) {
+export function SuiteHeader({file,onChange,onExport,storageError,actions,quick,tabs,mobileQuick,cloud}) {
   const shell = useInspector();
   const {showButtonLabels,defaultCanvasAppearance}=useWorkspaceSetting(preferencesKey);
   const untitled = 'Untitled ' + apps[file.kind].type.toLowerCase();
+  const saveStatus=cloud?'Shared cloud file':storageError?'Saving unavailable':'Saved on this device';
   const [copyStatus,setCopyStatus]=useState('');
   const exportMenu = useRef(null);
   const fileMenu = useRef(null);
@@ -87,8 +88,8 @@ export function SuiteHeader({file,onChange,onExport,storageError,actions,quick,t
           command="back" icon="arrow_back" showLabel={showButtonLabels}/>
         <span className="write-app-icon"><WriteSymbol name={icons[file.kind]} /></span>
         <div className="write-file">
-          <input aria-label="File name" value={file.title} placeholder={untitled} onChange={event => onChange({title:event.target.value})} onBlur={() => { if (!file.title.trim()) onChange({title:untitled}); }} />
-          <div className="write-file-meta"><span>{apps[file.kind].name}</span><span className="write-meta-divider" aria-hidden="true" /><span className="sky-save-dot" data-error={storageError} role="status" aria-label={storageError?'Saving unavailable':'Saved on this device'} title={storageError?'Saving unavailable':'Saved on this device'}/></div>
+          <input aria-label="File name" value={file.title} placeholder={untitled} maxLength={cloud?200:undefined} onChange={event => onChange({title:event.target.value})} onBlur={() => { if (!file.title.trim()) onChange({title:untitled}); }} />
+          <div className="write-file-meta"><span>{apps[file.kind].name}</span><span className="write-meta-divider" aria-hidden="true" /><span className="sky-save-dot" data-error={storageError} role="status" aria-label={saveStatus} title={saveStatus}/></div>
         </div>
       </div>
       <div className="sky-header-tabs">{tabs && <InspectorTabs {...tabs}/>}</div>
@@ -110,7 +111,7 @@ export function SuiteHeader({file,onChange,onExport,storageError,actions,quick,t
         }}>
           <div className="sky-mobile-file-actions">{actions}{mobileQuick}</div>
           <Button tone="ghost" onClick={copy}>Copy file text</Button>
-          <EditorWindowButton storageError={storageError} fileId={file.id}/>
+          {!cloud&&<EditorWindowButton storageError={storageError} fileId={file.id}/>}
           <Button tone="ghost" onClick={()=>shell.setFocus(true)}>Focus Mode</Button>
           <Button tone="ghost" aria-pressed={showButtonLabels} onClick={()=>changePreferences({showButtonLabels:!showButtonLabels})}>Show button labels</Button>
           <label className="sky-menu-setting">Default canvas appearance

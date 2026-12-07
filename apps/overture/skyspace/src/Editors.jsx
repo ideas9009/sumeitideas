@@ -15,10 +15,10 @@ import {sheetsFor} from './gridModel.js';
 import {workspaceSnapshot} from './workspaceStore.js';
 
 const editors = {grid:GridEditor,deck:DeckEditor};
-export function Editor({file,onChange,storageError}) {
+export function Editor({file,onChange,storageError,readCurrent,cloud}) {
   const history=useFileHistory(file,(change,options)=>{
     const accepted=onChange(change,options);
-    history.recognize(workspaceSnapshot().files.find(item=>item.id===file.id));
+    if(accepted!==false)history.recognize(readCurrent?readCurrent():workspaceSnapshot().files.find(item=>item.id===file.id));
     return accepted;
   });
   const {setOpen}=useInspector();
@@ -31,7 +31,7 @@ export function Editor({file,onChange,storageError}) {
       : [];
     for (const family of new Set(formats.map(format => format?.font))) loadScriptFont(family);
   }, [file.kind,file.sheets,file.content]);
-  if (file.kind === "write") return <WriteEditor file={file} onChange={history.change} history={history} onExport={() => exportFile(file)} storageError={storageError} />;
+  if (file.kind === "write") return <WriteEditor file={file} onChange={history.change} history={history} onExport={() => exportFile(file)} storageError={storageError} cloud={cloud}/>;
   const Component = editors[file.kind];
   const stage = file.kind==='deck';
   const tabs=stage
@@ -42,7 +42,7 @@ export function Editor({file,onChange,storageError}) {
   const sheetSetup=<IconButton command="sheet-setup" icon="sheet_setup" className="sky-sheet-setup"
     showLabel={showButtonLabels} onClick={()=>showTab('Sheet')}/>;
   return <section className="editor skywrite-editor script-studio suite-editor">
-    <SuiteHeader file={file} onChange={history.change} storageError={storageError} onExport={()=>exportFile(file)} tabs={tabs} mobileQuick={stage?null:sheetSetup}
+    <SuiteHeader file={file} onChange={history.change} storageError={storageError} onExport={()=>exportFile(file)} tabs={tabs} mobileQuick={stage?null:sheetSetup} cloud={cloud}
       actions={<><IconButton command="undo" icon="undo" showLabel={showButtonLabels} disabled={!history.canUndo} onClick={history.undo}/>
         <IconButton command="redo" icon="redo" showLabel={showButtonLabels} disabled={!history.canRedo} onClick={history.redo}/></>}
       quick={file.kind==='deck'?<>
