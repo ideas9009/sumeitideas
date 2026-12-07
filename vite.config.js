@@ -18,7 +18,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         portfolio: 'index.html',
-        investments: 'investments/2.1/index.html'
+        investments: 'investments/2.1/index.html',
+        skyspace: "apps/overture/skyspace/index.html",
       }
     }
   },

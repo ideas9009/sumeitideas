@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
+import Overture from './pages/Overture';
 import About from './pages/About';
 import AppDetail from './pages/AppDetail';
 import TheRecordsProject from './pages/TheRecordsProject';
@@ -69,6 +70,7 @@ function App() {
         </Route>
         
         {/* Standalone Full-Screen Routes */}
+        <Route path="/apps/overture" element={<Overture />} />
         <Route path="/apps/boomerang" element={<BoomerangHome />} />
         <Route path="/apps/the-records-project" element={<TheRecordsProject />} />
         <Route element={<TRPLayout />}>

@@ -60,9 +60,8 @@
 .portfolio-shell .portfolio-section-heading { margin-bottom: 28px; }
 .portfolio-shell .portfolio-section-heading h2 { font-family: 'Geist Pixel Variable',sans-serif; font-weight: normal; letter-spacing: -.01em; font-size: clamp(2rem,4vw,3rem); margin-bottom: 8px; }
 .portfolio-shell .portfolio-section-heading p, .portfolio-shell .bento-card p { color: var(--portfolio-muted); }
-.portfolio-shell .portfolio-bento-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: minmax(150px,auto); gap: 24px; }
+.portfolio-shell .portfolio-bento-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: minmax(260px,auto); gap: 24px; }
 .portfolio-shell .bento-card { min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: clamp(20px,3vw,32px); overflow-wrap: anywhere; }
-.portfolio-shell .bento-spotlight { grid-column: span 2; grid-row: span 2; }
 .portfolio-shell .bento-card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .portfolio-shell .bento-card-top > svg { color: var(--portfolio-accent); flex-shrink: 0; }
 .portfolio-shell .bento-logo { width: 56px; height: 56px; object-fit: contain; }
@@ -77,32 +76,20 @@
 @media (max-width: 560px) {
   .portfolio-shell .portfolio-announcement { width: 100%; border-radius: 18px; padding: 12px 16px; }
   .portfolio-shell .portfolio-bento-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
-  .portfolio-shell .bento-spotlight { grid-column: auto; grid-row: auto; min-height: 360px; }
   .portfolio-shell .portfolio-nav-row { gap: 8px; padding-inline: 12px; }
   .portfolio-shell .portfolio-brand { font-size: .875rem; }
 }
 
-/* Overture wordmark: regular Montserrat with generous tracking. */
-.portfolio-shell .portfolio-overture {
-  padding: clamp(70px, 12vw, 150px) 0;
-  border-top: 1px solid rgba(255, 255, 255, .08);
+.portfolio-shell .overture-card {
   text-align: center;
 }
-.portfolio-shell .portfolio-overture h2 {
-  margin: 0;
-  padding-left: .485em;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(22px, 5.5vw, 72px);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: .485em;
-  color: #fff;
-}
-.portfolio-shell .portfolio-overture p {
-  margin: 24px 0 0;
-  font-size: 15px;
-  font-weight: 400;
-  color: #a1a1aa;
+.portfolio-shell .overture-card h3 { margin: 0; }
+.portfolio-shell .overture-card img {
+  display: block;
+  width: min(100%, 760px);
+  height: 56px;
+  margin-inline: auto;
+  object-fit: cover;
 }
 
 .portfolio-shell .investments-showcase-card h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }

@@ -1,25 +1,13 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Wallet } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import useRouteMeta from '../hooks/useRouteMeta';
-
-// Skip repeat entrances during client-side navigation.
-let featuredWorkSeen = false;
 
 export default function Home() {
   useRouteMeta('sumeitideas', 'sumeitideas');
   const reduceMotion = useReducedMotion();
   const investmentsDialog = useRef(null);
-  const skipEntrance = reduceMotion || featuredWorkSeen;
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 20, filter: 'blur(10px)' },
-    visible: {
-      opacity: 1, scale: 1, y: 0, filter: 'blur(0px)',
-      transition: reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 24, mass: 0.8 },
-    },
-  };
-  const gridVariants = { hidden: {}, visible: { transition: { staggerChildren: skipEntrance ? 0 : 0.1 } } };
   return (
     <div className="portfolio-container">
       <section className="portfolio-hero">
@@ -38,28 +26,26 @@ export default function Home() {
           <h2 id="featured-heading">Featured Work</h2>
           <p>What I'm building, and what drives it.</p>
         </div>
-        <motion.div className="portfolio-bento-grid" variants={gridVariants}
-          initial={skipEntrance ? false : 'hidden'} whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }} onViewportEnter={() => { featuredWorkSeen = true; }}>
-          <motion.article className="bento-card bento-spotlight bento-glass-panel" variants={itemVariants}>
-            <div className="bento-card-top">
-              <img src="/Boomerang_Logo.png" alt="" className="bento-logo" />
-            </div>
-            <div><h3>Boomerang</h3><p>Making devices work together across ecosystem boundaries. Explore the app, its approach to interoperability, and the thinking behind it.</p></div>
-            <Link to="/apps/boomerang" className="bento-card-action">Explore Boomerang <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </motion.article>
-          <motion.article className="bento-card bento-spotlight bento-glass-panel investments-showcase-card" variants={itemVariants}>
+        <div className="portfolio-bento-grid">
+          <article className="bento-card bento-glass-panel overture-card">
+            <h3><img src="/Overture.svg" alt="Overture" width="1920" height="1080" /></h3>
+            <Link to="/apps/overture" className="bento-card-action">Explore Overture <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </article>
+          <article className="bento-card bento-spotlight bento-glass-panel investments-showcase-card">
             <div className="bento-card-top"><Wallet size={24} style={{ color: '#10b981' }} aria-hidden="true" /><span className="bento-eyebrow">Website</span></div>
             <div><h3>Investments</h3><p>A personal-finance dashboard for expenses, income, subscriptions, and budgets.</p></div>
             <button type="button" className="bento-card-action investments-showcase-trigger" aria-haspopup="dialog" onClick={() => investmentsDialog.current?.showModal()}>
               Explore Investments <ArrowUpRight size={18} aria-hidden="true" />
             </button>
-          </motion.article>
-        </motion.div>
-      </section>
-      <section className="portfolio-overture" aria-labelledby="overture-title">
-        <h2 id="overture-title">OVERTURE</h2>
-        <p>Coming soon</p>
+          </article>
+          <article className="bento-card bento-spotlight bento-glass-panel">
+            <div className="bento-card-top">
+              <img src="/Boomerang_Logo.png" alt="" className="bento-logo" />
+            </div>
+            <div><h3>Boomerang</h3><p>Making devices work together across ecosystem boundaries. Explore the app, its approach to interoperability, and the thinking behind it.</p></div>
+            <Link to="/apps/boomerang" className="bento-card-action">Explore Boomerang <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </article>
+        </div>
       </section>
       <dialog ref={investmentsDialog} className="investments-showcase"
         aria-labelledby="investments-dialog-title" aria-describedby="investments-dialog-description"

@@ -1,0 +1,13 @@
+@layer reset, tokens, base, components, app, utilities;
+@import "./fonts.css" layer(app);
+
+@layer tokens {:root{font-family:"Segoe UI",system-ui,sans-serif;color:#192640;background:#f6f8fc;font-synthesis:none;--navy:#111b2e;--muted:#5c6a80;--line:#e2e8f2;--accent:#355cd6;--surface:#fff}:root {
+  --overture-bg: #080b13;
+  --overture-panel: #101828;
+  --overture-control: #141e30;
+  --overture-line: #29354b;
+  --overture-ink: #f4f7ff;
+  --overture-muted: #c1c9da;
+  --overture-accent: #dde8ff;
+}
+}

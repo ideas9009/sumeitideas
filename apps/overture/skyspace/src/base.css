@@ -1,0 +1,15 @@
+@layer reset {
+*{box-sizing:border-box}
+body{margin:0;min-width:320px}
+h1, h2, h3, p{margin:0}
+}
+
+@layer base {
+button, input, textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible, input:focus-visible, textarea:focus-visible, [contenteditable]:focus-visible{outline:2px solid #6c90ff;outline-offset:3px}
+button:focus:not(:focus-visible){outline:none}
+button, button svg{flex-shrink:0}
+h2{font-size:23px;letter-spacing:-.033em;font-weight:680}
+}
