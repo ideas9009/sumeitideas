@@ -1,33 +1,16 @@
 import {getCookie,setCookie} from 'hono/cookie';
-import {callbackReturn,csrfFor,equalToken,flowCookie,flowSeconds,hashToken,randomToken,sessionCookie,sessionSeconds,validToken} from './authModel.js';
+import {callbackReturn,csrfFor,equalToken,flowCookie,flowSeconds,hashToken,randomToken,sessionSeconds,validToken} from './authModel.js';
 import {createOidc} from './oidc.js';
+import {createSessionAuthorization} from './sessionAuthorization.js';
 
 export function accountRoutes(app,{config,storage}){
   const providers=config.providers??{};
   const oidc=createOidc(config.apiOrigin,providers);
-  const cookie=sessionCookie(config.dev);
+  const {cookie,readSessionToken,clearCookie,authorized}=createSessionAuthorization({config,storage});
   const expires=seconds=>new Date(Date.now()+seconds*1000);
   const providerFor=c=>Object.hasOwn(providers,c.req.param('provider'))?c.req.param('provider'):null;
   const fail=(c,code,status)=>c.json({error:code},status);
 
-  function readSessionToken(c){
-    const token=getCookie(c,cookie.name);
-    return validToken(token)?token:null;
-  }
-  function clearCookie(c,{name,options}=cookie){
-    setCookie(c,name,'',{...options,maxAge:0});
-  }
-  async function authorized(c,mutating=false){
-    const token=readSessionToken(c);
-    if(!token)return {error:fail(c,'session_required',401)};
-    if(mutating&&!equalToken(c.req.header('X-CSRF-Token'),csrfFor(token)))return {error:fail(c,'csrf_invalid',403)};
-    const tokenHash=hashToken(token),session=await storage.getSession(tokenHash);
-    if(!session){
-      clearCookie(c);
-      return {error:fail(c,'session_required',401)};
-    }
-    return {token,tokenHash,session};
-  }
   function finish(c,path,result){
     const url=new URL(path,config.appOrigin);
     url.searchParams.set('account',result);
@@ -103,7 +86,8 @@ export function accountRoutes(app,{config,storage}){
     const account=await storage.profile(auth.session);
     if(!account)return fail(c,'session_required',401);
     c.header('Content-Disposition','attachment; filename="skyspace-cloud-data.json"');
-    return c.json({format:'skyspace-cloud-export',version:1,account,files:[]});
+    const files=await storage.exportCloudFiles?.(auth.session.account_id)??[];
+    return c.json({format:'skyspace-cloud-export',version:1,account,files});
   });
   app.delete('/me',async c=>{
     const auth=await authorized(c,true);

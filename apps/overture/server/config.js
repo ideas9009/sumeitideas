@@ -1,3 +1,5 @@
+import {cloudCipher,storageLimits} from './collaborationModel.js';
+
 const loopback=new Set(['localhost','127.0.0.1','[::1]']);
 
 function origin(value,key,dev) {
@@ -37,7 +39,7 @@ export function readConfig(env) {
 
   return Object.freeze({
     dev,port,appOrigin,apiOrigin,databaseUrl:databaseUrl(env.DATABASE_URL),
-    hostname:dev?'127.0.0.1':'0.0.0.0',providers,
+    hostname:dev?'127.0.0.1':'0.0.0.0',providers,cloudEncryption:cloudCipher(env.CLOUD_FILE_KEY),cloudLimits:storageLimits(env),
   });
 }
 

@@ -9,12 +9,17 @@ async function start(){
   try{config=readConfig(process.env);}
   catch(error){console.error(JSON.stringify({event:'invalid_configuration',reason:error.message}));return 1;}
 
-  const storage=createPostgres(config.databaseUrl);
+  const storage=createPostgres(config.databaseUrl,config.cloudEncryption,config.cloudLimits);
   try{await storage.migrate();}
   catch{
     console.error(JSON.stringify({event:'database_startup_failed'}));
     await storage.close();
     return 1;
+  }
+  if(storage.purgeExpiredCloudFiles){
+    const purge=()=>void storage.purgeExpiredCloudFiles().catch(()=>console.error(JSON.stringify({event:'cloud_cleanup_failed'})));
+    purge();
+    setInterval(purge,60*60*1000).unref();
   }
   const app=createApp({config,storage});
   const server=serve({fetch:app.fetch,port:config.port,hostname:config.hostname},info=>{

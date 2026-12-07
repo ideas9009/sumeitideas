@@ -41,7 +41,7 @@ export function accountStorage(pool){
     },
     async signIn(identity,tokenHash,expiresAt,previous){
       return transaction(async client=>{
-        const {provider,subject,email,displayName}=identity;
+        const {provider,subject,email,displayName,verifiedInviteEmail}=identity;
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1),hashtext($2))',[provider,subject]);
         const {rows:[existing]}=await client.query(
           'SELECT account_id FROM skyspace.identities WHERE provider=$1 AND subject=$2',[provider,subject],
@@ -49,11 +49,11 @@ export function accountStorage(pool){
         const id=existing?.account_id??randomUUID();
         if(!existing){
           await client.query('INSERT INTO skyspace.accounts (id) VALUES ($1)',[id]);
-          await client.query(`INSERT INTO skyspace.identities (provider,subject,account_id,email,display_name)
-            VALUES ($1,$2,$3,$4,$5)`,[provider,subject,id,email,displayName]);
+          await client.query(`INSERT INTO skyspace.identities (provider,subject,account_id,email,display_name,verified_invite_email)
+            VALUES ($1,$2,$3,$4,$5,$6)`,[provider,subject,id,email,displayName,verifiedInviteEmail]);
         }else{
-          await client.query(`UPDATE skyspace.identities SET email=$3,display_name=$4 WHERE provider=$1 AND subject=$2`,
-            [provider,subject,email,displayName]);
+          await client.query(`UPDATE skyspace.identities SET email=$3,display_name=$4,verified_invite_email=$5 WHERE provider=$1 AND subject=$2`,
+            [provider,subject,email,displayName,verifiedInviteEmail]);
         }
         if(previous)await client.query('DELETE FROM skyspace.sessions WHERE token_hash=$1',[previous]);
         await client.query(`INSERT INTO skyspace.sessions (token_hash,account_id,provider,subject,expires_at)
@@ -62,6 +62,7 @@ export function accountStorage(pool){
     },
     async profile(session){
       const {rows}=await pool.query(`SELECT provider,subject,email,display_name AS "displayName"
+        , verified_invite_email IS NOT NULL AS "verifiedForInvites"
         FROM skyspace.identities WHERE account_id=$1 ORDER BY provider,subject`,[session.account_id]);
       const primary=rows.find(id=>id.provider===session.provider&&id.subject===session.subject);
       if(!primary)return null;
@@ -69,7 +70,7 @@ export function accountStorage(pool){
     },
     async linkIdentity(tokenHash,identity){
       return transaction(async client=>{
-        const {provider,subject,email,displayName}=identity;
+        const {provider,subject,email,displayName,verifiedInviteEmail}=identity;
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1),hashtext($2))',[provider,subject]);
         const {rows:[session]}=await client.query(`SELECT s.account_id FROM skyspace.sessions s
           JOIN skyspace.accounts a ON a.id=s.account_id
@@ -79,8 +80,8 @@ export function accountStorage(pool){
           'SELECT account_id FROM skyspace.identities WHERE provider=$1 AND subject=$2',[provider,subject],
         );
         if(existing)return existing.account_id===session.account_id?'linked':'identity_already_linked';
-        await client.query(`INSERT INTO skyspace.identities (provider,subject,account_id,email,display_name)
-          VALUES ($1,$2,$3,$4,$5)`,[provider,subject,session.account_id,email,displayName]);
+        await client.query(`INSERT INTO skyspace.identities (provider,subject,account_id,email,display_name,verified_invite_email)
+          VALUES ($1,$2,$3,$4,$5,$6)`,[provider,subject,session.account_id,email,displayName,verifiedInviteEmail]);
         return 'linked';
       });
     },

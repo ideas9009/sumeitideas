@@ -5,10 +5,14 @@ import {secureHeaders} from 'hono/secure-headers';
 import {getConnInfo} from '@hono/node-server/conninfo';
 import {allowedMethods,createRateLimiter,originDecision} from './policy.js';
 import {accountRoutes} from './accountRoutes.js';
+import {collaborationRoutes} from './collaborationRoutes.js';
+import {defaultFileLimit} from './collaborationModel.js';
 
 export function createApp({config,storage,log=console.log}) {
   const app=new Hono();
   const rateLimit=createRateLimiter();
+  const limitFileTraffic=createRateLimiter({limit:420});
+  const fileTraffic=path=>path==='/files'||path.startsWith('/files/')||path.startsWith('/invitations/');
   app.use('*',async(c,next)=>{
     const id=randomUUID();
     const started=performance.now();
@@ -37,7 +41,7 @@ export function createApp({config,storage,log=console.log}) {
     }
     // Use the peer address the runtime supplies. Do not trust a client-provided forwarding header.
     const address=getConnInfo(c).remote.address??'unknown';
-    const quota=rateLimit(address,Date.now());
+    const quota=(fileTraffic(c.req.path)?limitFileTraffic:rateLimit)(address,Date.now());
     if(!quota.allowed){
       c.header('Retry-After',String(quota.retryAfter));
       return c.json({error:'rate_limited'},429);
@@ -52,12 +56,15 @@ export function createApp({config,storage,log=console.log}) {
     if(decision.status===405)return c.json({error:'method_not_allowed'},405);
     await next();
   });
-  app.use('*',bodyLimit({maxSize:1024*1024,onError:c=>c.json({error:'request_too_large'},413)}));
+  const limited=(maxSize)=>bodyLimit({maxSize,onError:c=>c.json({error:'request_too_large'},413)});
+  const regularBody=limited(1024*1024),fileBody=limited((config.cloudLimits?.file??defaultFileLimit)+2048);
+  app.use('*',(c,next)=>(fileTraffic(c.req.path)?fileBody:regularBody)(c,next));
   app.get('/health',async c=>{
     try{await storage.checkHealth();}catch{return c.json({status:'unavailable'},503);}
     return c.json({status:'ok'});
   });
   accountRoutes(app,{config,storage});
+  collaborationRoutes(app,{config,storage});
   app.notFound(c=>c.json({error:'not_found'},404));
   app.onError((_error,c)=>c.json({error:'internal_error'},500));
   return app;

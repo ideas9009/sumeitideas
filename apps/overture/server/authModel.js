@@ -1,4 +1,5 @@
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {verifiedGoogleEmail} from './collaborationModel.js';
 
 export const flowSeconds=600;
 export const sessionSeconds=7*24*60*60;
@@ -34,7 +35,8 @@ export function verifiedIdentity(provider,claims,{nonce,clientId}){
   if((Array.isArray(claims.aud)&&claims.aud.length>1||claims.azp!==undefined)&&claims.azp!==clientId)throw Error('Invalid authorized party');
   const subject=provider==='microsoft'?microsoftIssuer(claims.tid)+'|'+claims.sub:claims.sub;
   const profileText=(value,limit)=>typeof value==='string'&&value.trim()?value.trim().slice(0,limit):null;
-  return {provider,subject,email:profileText(claims.email,320),displayName:profileText(claims.name,200)};
+  return {provider,subject,email:profileText(claims.email,320),displayName:profileText(claims.name,200),
+    verifiedInviteEmail:verifiedGoogleEmail(provider,claims)};
 }
 
 export function sessionCookie(dev){

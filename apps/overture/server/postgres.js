@@ -2,15 +2,17 @@ import {createHash} from 'node:crypto';
 import {readdir,readFile} from 'node:fs/promises';
 import {Pool} from 'pg';
 import {accountStorage} from './accountStorage.js';
+import {collaborationStorage} from './collaborationStorage.js';
 
 const folder=new URL('./',import.meta.url);
 
-export function createPostgres(connectionString) {
+export function createPostgres(connectionString,cloudEncryption,cloudLimits) {
   const pool=new Pool({connectionString,max:4,connectionTimeoutMillis:5000,statement_timeout:10000});
   pool.on('error',()=>console.error(JSON.stringify({event:'database_idle_connection_error'})));
 
   return {
     ...accountStorage(pool),
+    ...(cloudEncryption?collaborationStorage(pool,cloudEncryption,cloudLimits):{}),
     async checkHealth() {
       await pool.query({text:'SELECT 1',query_timeout:2000});
     },
