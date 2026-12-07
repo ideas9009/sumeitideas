@@ -2,7 +2,6 @@ import './account.css';
 import React,{useEffect,useRef,useState} from 'react';
 import {accountMessages,accountSyncKey,normalizeApiOrigin,storeSelection,syncPreference} from './accountModel.js';
 import {commandFor} from './commandRegistry.js';
-import {LegalDraft} from './LegalDrafts.jsx';
 import {Button} from './SkyspaceUI.jsx';
 import {useWorkspaceSetting} from './workspace.js';
 import {updateSetting} from './workspaceStore.js';
@@ -39,7 +38,7 @@ function ProviderMark({provider}){
   </svg>;
 }
 
-const titles={account:'Skyspace account',link:'Link another sign-in',privacy:'Privacy Policy',terms:'Terms',
+const titles={account:'Skyspace account',link:'Link another sign-in',
   sync:'Sync settings',devices:'Devices',delete:'Delete my cloud data',consent:'Choose files for sync'};
 
 export function AccountMenu({files,loading}){
@@ -172,7 +171,7 @@ export function AccountMenu({files,loading}){
       {waiting&&<p role="status">Contacting the account service…</p>}
       {message&&<p role="status">{message}</p>}
       {(panel==='account'&&!account||panel==='link')&&<>
-        <p>{panel==='link'?'Choose the sign-in you want to add to this account.':'Sign in for optional cloud features. Offline editing is available without an account.'}</p>
+        <p>{panel==='link'?'Choose the sign-in you want to add to this account.':'Sign in with a test account. You can edit files offline without signing in.'}</p>
         {!api&&<p role="status">Sign-in is unavailable in this offline build.</p>}
         <div className="account-providers">{available.map(provider=><Button key={provider} data-provider={provider}
           className="account-provider" disabled={waiting} onClick={()=>start(provider,panel==='link')}>
@@ -230,11 +229,6 @@ export function AccountMenu({files,loading}){
           <label>Type DELETE to confirm <input value={confirmation} onChange={event=>setConfirmation(event.target.value)} autoComplete="off"/></label>
           <Button type="submit" tone="danger" disabled={waiting||confirmation!=='DELETE'}>Delete my cloud data</Button>
         </form></>}
-      {(panel==='terms'||panel==='privacy')&&<LegalDraft terms={panel==='terms'}/>}
-      {(panel==='account'||panel==='link')&&<div className="account-legal-links">
-        <Button tone="ghost" onClick={()=>open('privacy')}>Privacy Policy</Button>
-        <Button tone="ghost" onClick={()=>open('terms')}>Terms</Button>
-      </div>}
       {panel&&!['account','consent'].includes(panel)&&<Button tone="ghost" onClick={()=>open('account')}>Back to account</Button>}
     </dialog>
   </>;
